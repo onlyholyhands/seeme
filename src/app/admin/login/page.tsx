@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { Asterisk } from "@phosphor-icons/react";
 import { loginAction } from "@/lib/actions";
 
 export default function LoginPage() {
@@ -24,7 +25,6 @@ export default function LoginPage() {
         setLoading(false);
       }
     } catch (err: unknown) {
-      // Next.js redirect throws a NEXT_REDIRECT error that should propagate
       if (
         typeof err === "object" &&
         err !== null &&
@@ -43,42 +43,62 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090909] text-[#F4F5F0] flex items-center justify-center p-6 font-[family-name:var(--font-sans)]">
-      <div className="w-full max-w-md bg-[#111317] border border-[#1f222a] rounded-2xl p-8 shadow-2xl">
-        <div className="text-center mb-8">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-[#3B82F6]/20 text-[#3B82F6] items-center justify-center text-xl font-bold mb-4">
-            FP
+    <div className="min-h-screen bg-canvas text-ink flex items-center justify-center p-6">
+      <div className="w-full max-w-md bg-paper border border-hairline rounded-2xl p-8">
+        <div className="mb-7">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-ink mb-4">
+            <Asterisk size={16} weight="bold" className="text-accent" />
+            <span>Eze Joel CMS</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">Portfolio Admin</h1>
-          <p className="text-sm text-[#8a8f98] mt-1">Sign in to manage portfolio content</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink">
+            Portfolio Admin
+          </h1>
+          <p className="text-sm text-muted mt-1">
+            Sign in to manage projects, experience, and site settings.
+          </p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+          <div
+            role="alert"
+            className="mb-5 p-3.5 rounded-lg bg-[#fdf2f2] border border-[#f1c6c6] text-[#9e2a2b] text-sm"
+          >
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Username</label>
+            <label
+              htmlFor="login-username"
+              className="block text-xs font-medium text-ink mb-1.5"
+            >
+              Username
+            </label>
             <input
+              id="login-username"
               name="username"
               type="text"
               required
               autoFocus
-              className="admin-login-input w-full h-12 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-[#F4F5F0] text-sm focus:outline-none focus:border-[#3B82F6] transition"
+              className="admin-login-input"
               placeholder="admin"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Password</label>
+            <label
+              htmlFor="login-password"
+              className="block text-xs font-medium text-ink mb-1.5"
+            >
+              Password
+            </label>
             <input
+              id="login-password"
               name="password"
               type="password"
               required
-              className="admin-login-input w-full h-12 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-[#F4F5F0] text-sm focus:outline-none focus:border-[#3B82F6] transition"
+              className="admin-login-input"
               placeholder="••••••••••••"
             />
           </div>
@@ -86,15 +106,15 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="admin-btn admin-btn-primary w-full !h-12 !min-h-[48px] mt-4"
+            className="admin-btn admin-btn-primary w-full mt-2"
           >
-            {loading ? "Authenticating..." : "Sign In"}
+            {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-[#1f222a] text-center">
+        <div className="mt-6 pt-5 border-t border-hairline text-center">
           <Link href="/" className="admin-btn admin-btn-sm admin-btn-secondary">
-            ← Return to public portfolio
+            Return to portfolio
           </Link>
         </div>
       </div>

@@ -4,18 +4,22 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ChartBarDuotone,
-  BriefcaseDuotone,
-  LightningDuotone,
-  HourglassDuotone,
-  LinkDuotone,
-  ImageDuotone,
-  EnvelopeSimpleDuotone,
-  GearSixDuotone,
-  SignOutDuotone,
-  CaretLeftDuotone,
-  CaretRightDuotone,
-} from "./PhosphorIcons";
+  ArrowSquareOut,
+  Asterisk,
+  Briefcase,
+  CaretLeft,
+  CaretRight,
+  ChartBar,
+  Clock,
+  EnvelopeSimple,
+  GearSix,
+  Image as ImageIcon,
+  Lightning,
+  Link as LinkIcon,
+  List,
+  SignOut,
+  X,
+} from "@phosphor-icons/react";
 
 interface NavLinkItem {
   href: string;
@@ -24,15 +28,14 @@ interface NavLinkItem {
 }
 
 const navLinks: NavLinkItem[] = [
-  { href: "/admin", label: "Overview", icon: ChartBarDuotone },
-  { href: "/admin/projects", label: "Projects", icon: BriefcaseDuotone },
-  { href: "/admin/skills", label: "Skills", icon: LightningDuotone },
-  { href: "/admin/resume", label: "Resume Cards", icon: BriefcaseDuotone },
-  { href: "/admin/experience", label: "Experience", icon: HourglassDuotone },
-  { href: "/admin/social-links", label: "Social Links", icon: LinkDuotone },
-  { href: "/admin/media", label: "Media Library", icon: ImageDuotone },
-  { href: "/admin/messages", label: "Messages", icon: EnvelopeSimpleDuotone },
-  { href: "/admin/settings", label: "Settings", icon: GearSixDuotone },
+  { href: "/admin", label: "Overview", icon: ChartBar },
+  { href: "/admin/projects", label: "Projects", icon: Briefcase },
+  { href: "/admin/experience", label: "Experience", icon: Clock },
+  { href: "/admin/skills", label: "Skills", icon: Lightning },
+  { href: "/admin/social-links", label: "Social Links", icon: LinkIcon },
+  { href: "/admin/media", label: "Media", icon: ImageIcon },
+  { href: "/admin/messages", label: "Messages", icon: EnvelopeSimple },
+  { href: "/admin/settings", label: "Settings", icon: GearSix },
 ];
 
 export function AdminSidebar({
@@ -44,25 +47,17 @@ export function AdminSidebar({
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Restore collapse preference from localStorage
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
         const saved = localStorage.getItem("pach_sidebar_collapsed");
-        if (saved === "true") {
-          setIsCollapsed(true);
-        }
+        if (saved === "true") setIsCollapsed(true);
       } catch {
-        // localStorage may not be available in private mode
+        // ignore
       }
     }, 0);
     return () => clearTimeout(timer);
   }, []);
-
-  // Close mobile menu on navigation
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   const toggleCollapse = () => {
     setIsCollapsed((prev) => {
@@ -87,24 +82,18 @@ export function AdminSidebar({
     <aside
       className={`admin-sidebar ${
         isCollapsed ? "collapsed" : ""
-      } bg-[#0d0f13] border-b md:border-b-0 md:border-r border-[#1f222a] px-4 py-3 md:p-5 flex flex-col justify-between shrink-0`}
+      } bg-surface border-b md:border-b-0 md:border-r border-hairline px-4 py-3 md:p-5 flex flex-col justify-between shrink-0`}
     >
-      {/* MOBILE TOP BAR */}
       <div className="md:hidden">
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/admin"
-            className="flex items-center gap-2.5 font-bold min-w-0"
-            title="Pach CMS Overview"
+            className="flex items-center gap-2 font-semibold text-sm text-ink min-w-0"
           >
-            <span className="w-8 h-8 rounded-lg bg-[#3B82F6] flex items-center justify-center text-xs text-white font-mono shadow-sm shrink-0">
-              EJ
-            </span>
+            <Asterisk size={16} weight="bold" className="text-accent shrink-0" />
             <div className="min-w-0">
-              <span className="block tracking-tight text-sm text-[#F4F5F0] truncate">
-                Pach CMS
-              </span>
-              <span className="block text-[11px] font-normal text-[#8a8f98] truncate">
+              <span className="block truncate">Eze Joel CMS</span>
+              <span className="block text-xs font-normal text-muted truncate">
                 {activeLink.label}
               </span>
             </div>
@@ -115,14 +104,14 @@ export function AdminSidebar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="admin-btn admin-btn-sm admin-btn-secondary shrink-0"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-paper text-ink"
           >
-            {mobileOpen ? "Close" : "Menu"}
+            {mobileOpen ? <X size={18} /> : <List size={18} />}
           </button>
         </div>
 
         {mobileOpen && (
-          <div className="mt-3 pt-3 border-t border-[#1f222a] space-y-3">
+          <div className="mt-3 pt-3 border-t border-hairline space-y-3">
             <nav className="grid grid-cols-2 gap-1.5">
               {navLinks.map((link) => {
                 const Icon = link.icon;
@@ -136,58 +125,79 @@ export function AdminSidebar({
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition ${
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition ${
                       isActive
-                        ? "bg-[#3B82F6]/15 text-[#3B82F6] border border-[#3B82F6]/30"
-                        : "text-[#8a8f98] hover:text-[#F4F5F0] bg-[#111317] border border-[#1f222a]"
+                        ? "bg-accent text-accent-ink"
+                        : "text-muted hover:text-ink bg-paper border border-hairline"
                     }`}
                   >
-                    <Icon size={16} className="shrink-0" />
+                    <Icon size={15} className="shrink-0" />
                     <span className="truncate">{link.label}</span>
                   </Link>
                 );
               })}
             </nav>
 
-            <form action={logoutAction} className="pt-2 border-t border-[#1f222a]">
-              <button
-                type="submit"
-                className="admin-btn admin-btn-sm admin-btn-danger w-full"
+            <div className="flex items-center gap-2 pt-2 border-t border-hairline">
+              <Link
+                href="/"
+                target="_blank"
+                className="admin-btn admin-btn-sm admin-btn-secondary flex-1"
               >
-                <SignOutDuotone size={16} />
-                <span>Logout</span>
-              </button>
-            </form>
+                <span>View site</span>
+                <ArrowSquareOut size={14} />
+              </Link>
+              <form action={logoutAction} className="flex-1">
+                <button type="submit" className="admin-btn admin-btn-sm admin-btn-danger w-full">
+                  Sign out
+                </button>
+              </form>
+            </div>
           </div>
         )}
       </div>
 
-      {/* DESKTOP SIDEBAR */}
-      <div className="hidden md:block">
-        {/* BRAND / LOGO */}
+      <div className="hidden md:flex flex-col flex-1 min-h-0">
         <div
-          className={`pb-5 border-b border-[#1f222a] flex items-center ${
-            isCollapsed ? "md:justify-center" : "justify-start"
-          }`}
+          className={`flex items-center ${
+            isCollapsed ? "justify-center" : "justify-between"
+          } mb-6`}
         >
           <Link
             href="/admin"
-            className="flex items-center gap-2.5 font-bold"
-            title="Pach CMS Overview"
+            className="flex items-center gap-2 font-semibold text-sm text-ink min-w-0"
+            title="Portfolio CMS Overview"
           >
-            <span className="w-8 h-8 rounded-lg bg-[#3B82F6] flex items-center justify-center text-xs text-white font-mono shadow-sm shrink-0">
-              EJ
-            </span>
-            {!isCollapsed && (
-              <span className="tracking-tight text-lg text-[#F4F5F0] truncate">
-                Pach CMS
-              </span>
-            )}
+            <Asterisk size={16} weight="bold" className="text-accent shrink-0" />
+            {!isCollapsed && <span className="truncate">Eze Joel CMS</span>}
           </Link>
+
+          {!isCollapsed && (
+            <button
+              type="button"
+              onClick={toggleCollapse}
+              title="Collapse sidebar"
+              aria-label="Collapse sidebar"
+              className="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-paper transition"
+            >
+              <CaretLeft size={16} />
+            </button>
+          )}
         </div>
 
-        {/* NAVIGATION LINKS */}
-        <nav className="mt-5 flex flex-col gap-1.5">
+        {isCollapsed && (
+          <button
+            type="button"
+            onClick={toggleCollapse}
+            title="Expand sidebar"
+            aria-label="Expand sidebar"
+            className="mx-auto mb-5 p-1.5 rounded-lg text-muted hover:text-ink hover:bg-paper transition"
+          >
+            <CaretRight size={16} />
+          </button>
+        )}
+
+        <nav className="space-y-1 flex-1 overflow-y-auto pr-1">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive =
@@ -201,84 +211,46 @@ export function AdminSidebar({
                 href={link.href}
                 title={isCollapsed ? link.label : undefined}
                 className={`flex items-center ${
-                  isCollapsed
-                    ? "md:justify-center px-2 py-2.5"
-                    : "gap-3 px-3.5 py-2.5"
-                } rounded-xl text-sm font-medium transition group ${
+                  isCollapsed ? "justify-center px-0 py-2.5" : "gap-2.5 px-3 py-2"
+                } rounded-lg text-sm font-medium transition ${
                   isActive
-                    ? "bg-[#3B82F6]/15 text-[#3B82F6]"
-                    : "text-[#8a8f98] hover:text-[#F4F5F0] hover:bg-[#ffffff08]"
+                    ? "bg-accent text-accent-ink"
+                    : "text-muted hover:text-ink hover:bg-paper"
                 }`}
               >
-                <span
-                  className={`shrink-0 transition-colors ${
-                    isActive
-                      ? "text-[#3B82F6]"
-                      : "text-[#8a8f98] group-hover:text-[#F4F5F0]"
-                  }`}
-                >
-                  <Icon size={18} />
-                </span>
+                <Icon size={17} className="shrink-0" />
                 {!isCollapsed && <span className="truncate">{link.label}</span>}
               </Link>
             );
           })}
         </nav>
-      </div>
 
-      {/* DESKTOP BOTTOM ACTION BAR */}
-      <div className="hidden md:block pt-4 border-t border-[#1f222a] mt-6 md:mt-0">
-        {!isCollapsed ? (
-          <div className="flex items-center justify-between">
-            {/* Left: Logout */}
-            <form action={logoutAction}>
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 text-xs px-3 py-2 rounded-xl text-[#8a8f98] hover:text-red-400 hover:bg-red-500/10 transition cursor-pointer"
-                title="Logout"
-              >
-                <SignOutDuotone size={16} />
-                <span className="font-medium">Logout</span>
-              </button>
-            </form>
+        <div className="pt-4 mt-4 border-t border-hairline space-y-1">
+          <Link
+            href="/"
+            target="_blank"
+            title={isCollapsed ? "View public site" : undefined}
+            className={`flex items-center ${
+              isCollapsed ? "justify-center px-0 py-2.5" : "gap-2.5 px-3 py-2"
+            } rounded-lg text-sm text-muted hover:text-ink hover:bg-paper transition`}
+          >
+            <ArrowSquareOut size={16} className="shrink-0" />
+            {!isCollapsed && <span className="truncate">View site</span>}
+          </Link>
 
-            {/* Right: Collapse toggle icon button */}
+          <form action={logoutAction}>
             <button
-              type="button"
-              onClick={toggleCollapse}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#8a8f98] hover:text-[#F4F5F0] hover:bg-[#ffffff0a] border border-transparent hover:border-[#ffffff10] transition cursor-pointer"
-              title="Collapse sidebar"
-              aria-label="Collapse sidebar"
+              type="submit"
+              title={isCollapsed ? "Sign out" : undefined}
+              className={`w-full flex items-center ${
+                isCollapsed ? "justify-center px-0 py-2.5" : "gap-2.5 px-3 py-2"
+              } rounded-lg text-sm text-[#9e2a2b] hover:bg-[#fdf2f2] transition cursor-pointer`}
             >
-              <CaretLeftDuotone size={18} />
+              <SignOut size={16} className="shrink-0" />
+              {!isCollapsed && <span className="truncate">Sign out</span>}
             </button>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center gap-2">
-            {/* Collapsed Logout */}
-            <form action={logoutAction} className="w-full flex justify-center">
-              <button
-                type="submit"
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-[#8a8f98] hover:text-red-400 hover:bg-red-500/10 transition cursor-pointer"
-                title="Logout"
-                aria-label="Logout"
-              >
-                <SignOutDuotone size={18} />
-              </button>
-            </form>
-
-            {/* Collapsed Expand toggle icon button */}
-            <button
-              type="button"
-              onClick={toggleCollapse}
-              className="w-9 h-9 rounded-xl flex items-center justify-center text-[#8a8f98] hover:text-[#F4F5F0] hover:bg-[#ffffff0a] border border-transparent hover:border-[#ffffff10] transition cursor-pointer"
-              title="Expand sidebar"
-              aria-label="Expand sidebar"
-            >
-              <CaretRightDuotone size={18} />
-            </button>
-          </div>
-        )}
+          </form>
+        </div>
       </div>
     </aside>
   );

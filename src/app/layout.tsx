@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono, Nunito } from "next/font/google";
 import "./globals.css";
-import "./tailwind.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["700", "800", "900"],
+  display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Eze Joel — Mobile Kotlin Developer",
+  title: "Eze Joel — Mobile Software Engineer",
   description:
-    "Portfolio of Eze Joel, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
+    "Portfolio of Eze Joel (Francisco Pacheco), Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
   icons: {
     icon: "/img/logo/fp_with_bg.png",
   },
@@ -38,10 +40,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${jetbrains.variable}`}
-      style={{ "--accent": "#3B82F6" } as React.CSSProperties}
+      className={`${jakarta.variable} ${nunito.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body className="min-h-screen bg-canvas text-ink">{children}</body>
     </html>
   );
 }

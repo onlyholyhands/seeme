@@ -22,10 +22,9 @@ export default async function AdminLayout({
 }) {
   const admin = await getCurrentAdmin();
 
-  // If on login page, don't show admin chrome
   if (!admin) {
     return (
-      <div className="admin-root">
+      <div className="admin-root min-h-screen bg-canvas text-ink">
         {children}
         <AdminToaster />
       </div>
@@ -33,10 +32,11 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="admin-root min-h-screen bg-[#090909] text-[#F4F5F0] flex flex-col md:flex-row font-[family-name:var(--font-sans)]">
+    <div className="admin-root min-h-screen bg-canvas text-ink flex flex-col md:flex-row">
       <AdminSidebar logoutAction={logoutAction} />
-      {/* MAIN CONTENT AREA */}
-      <main className="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 md:p-10 max-w-6xl">{children}</main>
+      <main className="flex-1 min-w-0 overflow-y-auto p-5 sm:p-8 md:p-10 max-w-6xl">
+        {children}
+      </main>
       <AdminToaster />
     </div>
   );

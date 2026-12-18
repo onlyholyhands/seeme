@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build:css": "node scripts/build-css.js",
-    "prebuild": "node scripts/build-css.js",
-    "predev": "node scripts/build-css.js",
     "dev": "next dev",
     "build": "prisma generate && next build",
     "postinstall": "prisma generate",
@@ -18,12 +15,17 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@neon/config": "^1.16.0",
     "@neon/env": "^2.1.27",
+    "@phosphor-icons/react": "^2.1.10",
     "@prisma/client": "^6.19.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@vercel/blob": "^3.0.0",
     "bcryptjs": "^3.0.3",
+    "gsap": "^3.15.1",
     "jose": "^6.2.18",
+    "motion": "^15.0.3",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
