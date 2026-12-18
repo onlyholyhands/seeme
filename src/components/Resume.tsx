@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { useApp } from "../context/AppContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
 function TiltCard({ children, featured }: { children: React.ReactNode; featured?: boolean }) {
@@ -58,7 +57,6 @@ export function Resume({
   resumeUrl?: string;
   cards?: ResumeCardItem[];
 }) {
-  const { t, lang } = useApp();
   const revealRef = useScrollReveal<HTMLElement>();
   const pdfLink = resumeUrl || "/docs/Resume_Francisco_Pacheco_Mobile_Engineer.pdf";
 
@@ -67,17 +65,18 @@ export function Resume({
       <div className="section-inner">
         <div className="section-head">
           <span className="section-num mono">04</span>
-          <span className="section-tag mono">{t("s_resume_tag")}</span>
+          <span className="section-tag mono">— RESUME</span>
         </div>
         <div className="resume-grid">
           <div className="resume-copy">
             <h2 className="h-display" data-reveal="true">
-              <span>{t("resume_h1")} </span>
-              <span className="serif italic">{t("resume_h2")} </span>
-              <span>{t("resume_h3")}</span>
+              <span>The short </span>
+              <span className="serif italic">version </span>
+              <span>— or the PDF.</span>
             </h2>
             <p className="lede-sm" data-reveal="true">
-              {t("resume_lede")}
+              A concise overview of architecture, domain experience, and core stack. Grab the PDF
+              for a clean one-pager.
             </p>
             <div className="resume-ctas" data-reveal="true">
               <a
@@ -100,7 +99,7 @@ export function Resume({
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
-                  <span>{t("resume_view")}</span>
+                  <span>View Resume</span>
                 </span>
               </a>
               <a
@@ -123,15 +122,15 @@ export function Resume({
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>{t("resume_dl")}</span>
+                <span>Download PDF</span>
               </a>
             </div>
           </div>
           <div className="skills-grid">
             {cards.map((card) => {
-              const tag = lang === "es" ? card.tagEs : card.tagEn;
-              const title = lang === "es" ? card.titleEs : card.titleEn;
-              const items = parseCardItems(lang === "es" ? card.itemsEs : card.itemsEn);
+              const tag = card.tagEn;
+              const title = card.titleEn;
+              const items = parseCardItems(card.itemsEn);
               return (
                 <TiltCard key={card.id} featured={card.isFeatured}>
                   <div className="skill-head">

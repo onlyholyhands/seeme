@@ -34,7 +34,80 @@ export default async function AdminProjectsPage() {
         </Link>
       </div>
 
-      <div className="rounded-2xl bg-[#111317] border border-[#1f222a] overflow-hidden">
+      {/* MOBILE CARD LIST */}
+      <div className="md:hidden space-y-3">
+        {projects.map((project) => (
+          <div
+            key={project.id}
+            className="p-4 rounded-2xl bg-[#111317] border border-[#1f222a] space-y-3"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              {project.coverImage ? (
+                <img
+                  src={project.coverImage}
+                  alt={project.title}
+                  className="w-14 h-10 rounded-lg object-cover bg-black shrink-0 border border-white/10"
+                />
+              ) : (
+                <div className="w-14 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs shrink-0">
+                  📁
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-[#F4F5F0] truncate">{project.title}</p>
+                <p className="text-xs text-[#8a8f98] font-mono truncate">
+                  /{project.slug} · {project.category} · #{project.sortOrder}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#1f222a]">
+              <div className="flex items-center gap-2 text-xs font-mono">
+                <span
+                  className={
+                    project.status === "published"
+                      ? "text-green-400 uppercase"
+                      : project.status === "draft"
+                      ? "text-yellow-400 uppercase"
+                      : "text-white/50 uppercase"
+                  }
+                >
+                  {project.status}
+                </span>
+                {project.isFeatured && <span className="text-[#3B82F6]">· Featured</span>}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  target="_blank"
+                  className="admin-btn admin-btn-sm admin-btn-secondary"
+                  title="Preview public page"
+                >
+                  ↗
+                </Link>
+                <Link
+                  href={`/admin/projects/${project.id}`}
+                  className="admin-btn admin-btn-sm admin-btn-secondary"
+                >
+                  Edit
+                </Link>
+                <ActionButton
+                  action={deleteProjectAction.bind(null, project.id)}
+                  label="Delete"
+                  pendingLabel="..."
+                  successMessage={`Deleted "${project.title}".`}
+                  errorMessage="Failed to delete project."
+                  variant="danger"
+                />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* DESKTOP TABLE */}
+      <div className="hidden md:block rounded-2xl bg-[#111317] border border-[#1f222a] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#0d0f13] text-xs font-mono uppercase text-[#8a8f98] border-b border-[#1f222a]">

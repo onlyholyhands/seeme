@@ -43,12 +43,12 @@ export async function updateSettingsAction(formData: FormData) {
 
   const ownerName = formData.get("ownerName") as string;
   const headline = formData.get("headline") as string;
-  const bioEn = formData.get("bioEn") as string;
-  const bioEs = formData.get("bioEs") as string;
+  const bioEn = (formData.get("bioEn") as string) || "";
+  const bioEs = bioEn;
   const location = formData.get("location") as string;
   const email = formData.get("email") as string;
-  const statusEn = formData.get("statusEn") as string;
-  const statusEs = formData.get("statusEs") as string;
+  const statusEn = (formData.get("statusEn") as string) || "Open to work";
+  const statusEs = statusEn;
   const resumeUrl = formData.get("resumeUrl") as string;
   const copyright = formData.get("copyright") as string;
   const seoTitle = formData.get("seoTitle") as string;
@@ -111,10 +111,10 @@ export async function saveProjectAction(formData: FormData) {
   const sortOrder = parseInt((formData.get("sortOrder") as string) || "0", 10);
   const liveUrl = (formData.get("liveUrl") as string) || null;
   const githubUrl = (formData.get("githubUrl") as string) || null;
-  const shortDescEn = formData.get("shortDescEn") as string;
-  const shortDescEs = formData.get("shortDescEs") as string;
+  const shortDescEn = (formData.get("shortDescEn") as string) || "";
+  const shortDescEs = shortDescEn;
   const fullDescEn = (formData.get("fullDescEn") as string) || null;
-  const fullDescEs = (formData.get("fullDescEs") as string) || null;
+  const fullDescEs = fullDescEn;
   const problem = (formData.get("problem") as string) || null;
   const approach = (formData.get("approach") as string) || null;
   const solution = (formData.get("solution") as string) || null;
@@ -345,16 +345,16 @@ export async function saveExperienceAction(formData: FormData) {
   const id = (formData.get("id") as string | null)?.trim() || null;
   const type = ((formData.get("type") as string) || "work").trim() || "work";
   const roleEn = ((formData.get("roleEn") as string) || "").trim();
-  const roleEs = ((formData.get("roleEs") as string) || "").trim();
+  const roleEs = roleEn;
   const company = ((formData.get("company") as string) || "").trim();
   const location = ((formData.get("location") as string) || "").trim() || null;
   const startDate = ((formData.get("startDate") as string) || "").trim();
   const endDate = ((formData.get("endDate") as string) || "").trim();
   const isCurrent = formData.get("isCurrent") === "true";
   const descEn = ((formData.get("descEn") as string) || "").trim() || null;
-  const descEs = ((formData.get("descEs") as string) || "").trim() || null;
+  const descEs = descEn;
   const pointsEn = serializeListField(formData.get("pointsEn"), "lines");
-  const pointsEs = serializeListField(formData.get("pointsEs"), "lines");
+  const pointsEs = pointsEn;
   const tags = serializeListField(formData.get("tags"), "comma");
   const parsedSort = parseInt((formData.get("sortOrder") as string) || "0", 10);
   const sortOrder = Number.isNaN(parsedSort) ? 0 : parsedSort;
@@ -365,8 +365,8 @@ export async function saveExperienceAction(formData: FormData) {
   const notifLink = ((formData.get("notifLink") as string) || "").trim() || null;
   const notifLinkText = ((formData.get("notifLinkText") as string) || "").trim() || null;
 
-  if (!company || !roleEn || !roleEs || !startDate || !endDate) {
-    return { error: "Company, roles (EN/ES), start date, and end date are required." };
+  if (!company || !roleEn || !startDate || !endDate) {
+    return { error: "Company, role, start date, and end date are required." };
   }
 
   const data = {
@@ -635,7 +635,7 @@ export async function saveResumeCardAction(formData: FormData) {
   const sortOrder = Number.isNaN(parsedSort) ? 0 : parsedSort;
 
   if (!tagEn || !titleEn) {
-    return { error: "Card tag and title (English) are required." };
+    return { error: "Card tag and title are required." };
   }
 
   try {

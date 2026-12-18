@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { useApp } from "../context/AppContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useCanvasWave } from "../canvas/CanvasWave";
 import { useMagnetic } from "../hooks/useMagnetic";
@@ -25,7 +24,6 @@ export function Contact({
   settings?: ContactSettings | null;
   dynamicSocialLinks?: SocialLinkItem[];
 }) {
-  const { t } = useApp();
   const [copied, setCopied] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -64,13 +62,13 @@ export function Contact({
         <div className="contact-main">
           <div className="section-head">
             <span className="section-num mono">05</span>
-            <span className="section-tag mono">{t("s_contact_tag")}</span>
+            <span className="section-tag mono">— GET IN TOUCH</span>
           </div>
           <div className="contact-wrap">
             <h2 className="mega-display" data-reveal="true">
-              <span className="mega-line">{t("contact_h1")}</span>
-              <span className="mega-line serif italic">{t("contact_h2")}</span>
-              <span className="mega-line">{t("contact_h3")}</span>
+              <span className="mega-line">Have a complex</span>
+              <span className="mega-line serif italic">problem</span>
+              <span className="mega-line">to solve?</span>
             </h2>
             <a
               className="email-cta"
@@ -81,7 +79,7 @@ export function Contact({
             >
               <span className="em-arrow">↗</span>
               <span className="em-text">{contactEmail}</span>
-              <span className="em-copy">{copied ? "✓ copied" : t("copy")}</span>
+              <span className="em-copy">{copied ? "✓ copied" : "copy"}</span>
             </a>
             <div className="social-row">
               {dynamicSocialLinks && dynamicSocialLinks.length > 0 ? (

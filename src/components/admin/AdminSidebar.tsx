@@ -42,6 +42,7 @@ export function AdminSidebar({
 }) {
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   // Restore collapse preference from localStorage
   useEffect(() => {
@@ -58,6 +59,11 @@ export function AdminSidebar({
     return () => clearTimeout(timer);
   }, []);
 
+  // Close mobile menu on navigation
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   const toggleCollapse = () => {
     setIsCollapsed((prev) => {
       const next = !prev;
@@ -70,18 +76,94 @@ export function AdminSidebar({
     });
   };
 
+  const activeLink =
+    navLinks.find((link) =>
+      link.href === "/admin"
+        ? pathname === "/admin"
+        : pathname === link.href || pathname?.startsWith(link.href + "/")
+    ) || navLinks[0];
+
   return (
     <aside
       className={`admin-sidebar ${
         isCollapsed ? "collapsed" : ""
-      } bg-[#0d0f13] border-b md:border-b-0 md:border-r border-[#1f222a] p-4 md:p-5 flex flex-col justify-between shrink-0`}
-      style={{
-        width: isCollapsed ? 76 : 256,
-        minWidth: isCollapsed ? 76 : 256,
-        maxWidth: isCollapsed ? 76 : 256,
-      }}
+      } bg-[#0d0f13] border-b md:border-b-0 md:border-r border-[#1f222a] px-4 py-3 md:p-5 flex flex-col justify-between shrink-0`}
     >
-      <div>
+      {/* MOBILE TOP BAR */}
+      <div className="md:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/admin"
+            className="flex items-center gap-2.5 font-bold min-w-0"
+            title="Pach CMS Overview"
+          >
+            <span className="w-8 h-8 rounded-lg bg-[#3B82F6] flex items-center justify-center text-xs text-white font-mono shadow-sm shrink-0">
+              EJ
+            </span>
+            <div className="min-w-0">
+              <span className="block tracking-tight text-sm text-[#F4F5F0] truncate">
+                Pach CMS
+              </span>
+              <span className="block text-[11px] font-normal text-[#8a8f98] truncate">
+                {activeLink.label}
+              </span>
+            </div>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="admin-btn admin-btn-sm admin-btn-secondary shrink-0"
+          >
+            {mobileOpen ? "Close" : "Menu"}
+          </button>
+        </div>
+
+        {mobileOpen && (
+          <div className="mt-3 pt-3 border-t border-[#1f222a] space-y-3">
+            <nav className="grid grid-cols-2 gap-1.5">
+              {navLinks.map((link) => {
+                const Icon = link.icon;
+                const isActive =
+                  link.href === "/admin"
+                    ? pathname === "/admin"
+                    : pathname === link.href || pathname?.startsWith(link.href + "/");
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition ${
+                      isActive
+                        ? "bg-[#3B82F6]/15 text-[#3B82F6] border border-[#3B82F6]/30"
+                        : "text-[#8a8f98] hover:text-[#F4F5F0] bg-[#111317] border border-[#1f222a]"
+                    }`}
+                  >
+                    <Icon size={16} className="shrink-0" />
+                    <span className="truncate">{link.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <form action={logoutAction} className="pt-2 border-t border-[#1f222a]">
+              <button
+                type="submit"
+                className="admin-btn admin-btn-sm admin-btn-danger w-full"
+              >
+                <SignOutDuotone size={16} />
+                <span>Logout</span>
+              </button>
+            </form>
+          </div>
+        )}
+      </div>
+
+      {/* DESKTOP SIDEBAR */}
+      <div className="hidden md:block">
         {/* BRAND / LOGO */}
         <div
           className={`pb-5 border-b border-[#1f222a] flex items-center ${
@@ -94,7 +176,7 @@ export function AdminSidebar({
             title="Pach CMS Overview"
           >
             <span className="w-8 h-8 rounded-lg bg-[#3B82F6] flex items-center justify-center text-xs text-white font-mono shadow-sm shrink-0">
-              FP
+              EJ
             </span>
             {!isCollapsed && (
               <span className="tracking-tight text-lg text-[#F4F5F0] truncate">
@@ -144,8 +226,8 @@ export function AdminSidebar({
         </nav>
       </div>
 
-      {/* BOTTOM ACTION BAR */}
-      <div className="pt-4 border-t border-[#1f222a] mt-6 md:mt-0">
+      {/* DESKTOP BOTTOM ACTION BAR */}
+      <div className="hidden md:block pt-4 border-t border-[#1f222a] mt-6 md:mt-0">
         {!isCollapsed ? (
           <div className="flex items-center justify-between">
             {/* Left: Logout */}

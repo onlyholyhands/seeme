@@ -144,25 +144,12 @@ export function SettingsForm({
 
           <div>
             <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
-              Status Badge (English)
+              Status Badge
             </label>
             <input
               type="text"
               name="statusEn"
               defaultValue={settings?.statusEn || "Open to work"}
-              required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
-              Status Badge (Spanish)
-            </label>
-            <input
-              type="text"
-              name="statusEs"
-              defaultValue={settings?.statusEs || "Disponible"}
               required
               className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
             />
@@ -201,26 +188,13 @@ export function SettingsForm({
 
           <div className="md:col-span-2">
             <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
-              Bio (English)
+              Bio
             </label>
             <textarea
               name="bioEn"
               rows={3}
               defaultValue={settings?.bioEn || ""}
-              placeholder="Personal bio description in English..."
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
-              Bio (Spanish)
-            </label>
-            <textarea
-              name="bioEs"
-              rows={3}
-              defaultValue={settings?.bioEs || ""}
-              placeholder="Personal bio description in Spanish..."
+              placeholder="Personal bio description..."
               className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
             />
           </div>

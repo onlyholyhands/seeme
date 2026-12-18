@@ -2,9 +2,36 @@
 
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import { useApp } from "../context/AppContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useCanvasWave } from "../canvas/CanvasWave";
+
+const TAG_LABELS: Record<string, string> = {
+  proj1_tag: "ENTERPRISE · 2026",
+  proj2_tag: "PERSONAL · 2025",
+  proj3_tag: "PERSONAL · 2026",
+  proj4_tag: "NEXT · IN PROGRESS",
+  proj5_tag: "PERSONAL · 2025",
+};
+
+const DESC_FALLBACKS: Record<string, string> = {
+  proj1_desc:
+    "Native Android application built with Jetpack Compose for energy bill management. Features Clean Architecture, multi-module setup, and real-time data source switching (Retrofit/RetroMock).",
+  proj2_desc:
+    "Android application built for tabletop RPG groups to simplify session planning. Automatically highlights the best dates based on group attendance availability.",
+  proj3_desc:
+    "Designed and developed from scratch to showcase selected work, front-end skills, and personal branding.",
+  proj4_desc:
+    "Currently developing a unified mobile application (Android & iOS) using KMP to share business logic across platforms.",
+  proj5_desc:
+    "Educational intelligence platform using ML to predict academic risk. Full-stack: FastAPI + scikit-learn backend (RandomForest, F1: 0.985) and native Android app built with Kotlin + Jetpack Compose.",
+};
+
+const LINK_LABELS: Record<string, string> = {
+  proj_link_github: "View on GitHub",
+  proj_link_source: "Source code",
+  proj_link_soon: "Coming soon",
+  proj_link_live: "Live Demo",
+};
 
 export interface ProjectData {
   id?: string;
@@ -60,13 +87,7 @@ const projectsList: ProjectData[] = [
   },
 ];
 
-function ProjectCard({
-  project,
-  t,
-}: {
-  project: ProjectData;
-  t: (k: string) => string;
-}) {
+function ProjectCard({ project }: { project: ProjectData }) {
   const cardRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -82,9 +103,9 @@ function ProjectCard({
   }, []);
 
   const hasLink = project.link && project.link !== "#";
-  const tagDisplay = t(project.tagKey) || project.tagKey;
-  const descDisplay = project.descText || (project.descKey ? t(project.descKey) : "");
-  const linkLabel = project.linkKey ? t(project.linkKey) : "View Project";
+  const tagDisplay = TAG_LABELS[project.tagKey] || project.tagKey;
+  const descDisplay = project.descText || (project.descKey ? DESC_FALLBACKS[project.descKey] || "" : "");
+  const linkLabel = project.linkKey ? LINK_LABELS[project.linkKey] || "View Project" : "View Project";
 
   return (
     <article
@@ -165,7 +186,6 @@ export interface DynamicProject {
 }
 
 export function Projects({ dynamicProjects }: { dynamicProjects?: DynamicProject[] }) {
-  const { t, lang } = useApp();
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const revealRef = useScrollReveal<HTMLElement>();
@@ -180,7 +200,7 @@ export function Projects({ dynamicProjects }: { dynamicProjects?: DynamicProject
           title: p.title,
           titleAccent: p.title === "Flow Portfolio" ? "Portfolio" : undefined,
           tagKey: p.tagKey,
-          descText: lang === "es" ? p.shortDescEs : p.shortDescEn,
+          descText: p.shortDescEn,
           linkKey:
             p.linkKey ||
             (p.githubUrl
@@ -207,23 +227,24 @@ export function Projects({ dynamicProjects }: { dynamicProjects?: DynamicProject
       <div className="section-inner">
         <div className="section-head">
           <span className="section-num mono">03</span>
-          <span className="section-tag mono">{t("s_proj_tag")}</span>
+          <span className="section-tag mono">— SELECTED WORK</span>
         </div>
         <div className="projects-head">
           <h2 className="h-display" data-reveal="true">
-            <span>{t("proj_h1")} </span>
-            <span className="serif italic">{t("proj_h2")} </span>
-            <span>{t("proj_h3")}</span>
+            <span>Selected </span>
+            <span className="serif italic">systems, </span>
+            <span>built to last.</span>
           </h2>
           <p className="lede-sm" data-reveal="true">
-            {t("proj_lede")}
+            Production and engineering work focused on clean architecture, domain modeling, and
+            real-world problem solving.
           </p>
         </div>
       </div>
       <div className="section-inner">
         <div className="project-grid" id="project-scroller">
           {displayList.map((item, idx) => (
-            <ProjectCard key={item.id || idx} project={item} t={t} />
+            <ProjectCard key={item.id || idx} project={item} />
           ))}
         </div>
       </div>

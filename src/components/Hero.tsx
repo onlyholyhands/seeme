@@ -1,8 +1,15 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { useApp } from "../context/AppContext";
-import { translations } from "../data/translations";
+
+const HERO_TYPEWRITER_TEXTS = [
+  "Clean Architecture · Domain Layer\n\nIsolating business rules from frameworks so core logic stays testable and resilient.",
+  "Jetpack Compose · Reactive UI\n\nBuilding predictable, state-driven interfaces with unidirectional data flow.",
+  "Problem Solving · System Design\n\nBreaking down ambiguous product requirements into clear, modular boundaries.",
+  "Flow & Coroutines · Concurrency\n\nHandling asynchronous streams and side effects safely without blocking the UI.",
+  "Dependency Injection · Hilt / Koin\n\nDecoupling feature modules for independent testing and faster iteration.",
+  "Offline-First · Room & Retrofit\n\nDesigning reliable local-first sync strategies that hold up under poor connectivity.",
+];
 
 const heroScreens = [
   { img: "/img/hero/hero-1.png" },
@@ -108,7 +115,6 @@ export interface HeroSkill {
 }
 
 export function Hero({ skills = [] }: { skills?: HeroSkill[] }) {
-  const { t, lang } = useApp();
   const heroSkills = skills.filter((s) => Boolean(s.icon));
 
   useEffect(() => {
@@ -220,10 +226,9 @@ export function Hero({ skills = [] }: { skills?: HeroSkill[] }) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [closeCard]);
 
-  const dict = (translations[lang] || translations.en) as Record<string, string>;
   const typewriterText =
     activeIdx !== null
-      ? dict[`hero_tw_${activeIdx + 1}`] || "Building the future of mobile."
+      ? HERO_TYPEWRITER_TEXTS[activeIdx] || "Building clean, maintainable software."
       : "";
 
   return (
@@ -240,7 +245,7 @@ export function Hero({ skills = [] }: { skills?: HeroSkill[] }) {
             </span>
           </h1>
           <p className="ref-sub" data-reveal="true">
-            {t("ref_sub")}
+            Mobile Software Engineer · Clean Architecture
           </p>
           <ul className="ref-bullets" data-reveal="true">
             <li>
@@ -259,7 +264,7 @@ export function Hero({ skills = [] }: { skills?: HeroSkill[] }) {
                   <line x1="12" y1="18" x2="12.01" y2="18" />
                 </svg>
               </span>
-              <span>{t("rb_1")}</span>
+              <span>Clean Architecture &amp; Domain Modeling</span>
             </li>
             <li>
               <span className="rb-ic">
@@ -278,7 +283,7 @@ export function Hero({ skills = [] }: { skills?: HeroSkill[] }) {
                   <polyline points="2 12 12 17 22 12" />
                 </svg>
               </span>
-              <span>{t("rb_2")}</span>
+              <span>Kotlin, Jetpack Compose &amp; MVVM</span>
             </li>
             <li>
               <span className="rb-ic">
@@ -295,12 +300,12 @@ export function Hero({ skills = [] }: { skills?: HeroSkill[] }) {
                   <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                 </svg>
               </span>
-              <span>{t("rb_3")}</span>
+              <span>Business Logic &amp; Problem Solving</span>
             </li>
           </ul>
           <div className="ref-ctas" data-reveal="true">
             <a href="#projects" className="ref-cta-primary" draggable="false">
-              <span>{t("cta_work")}</span>
+              <span>See my work</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path
                   d="M3 11L11 3M11 3H5M11 3V9"
@@ -311,7 +316,7 @@ export function Hero({ skills = [] }: { skills?: HeroSkill[] }) {
               </svg>
             </a>
             <a href="#resume" className="ref-cta-ghost" draggable="false">
-              <span>{t("cta_resume")}</span>
+              <span>Download CV</span>
             </a>
           </div>
           <div className="ref-foot" data-reveal="true">

@@ -296,7 +296,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                Role (English) *
+                Role *
               </label>
               <input
                 type="text"
@@ -305,21 +305,6 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 value={roleEn}
                 onChange={(e) => setRoleEn(e.target.value)}
                 placeholder="e.g. Mobile Software Engineer"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                Role (Spanish) *
-              </label>
-              <input
-                type="text"
-                name="roleEs"
-                required
-                value={roleEs}
-                onChange={(e) => setRoleEs(e.target.value)}
-                placeholder="e.g. Ingeniero de Software Móvil"
                 className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
@@ -371,7 +356,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                Description (English)
+                Description
               </label>
               <textarea
                 name="descEn"
@@ -385,21 +370,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                Description (Spanish)
-              </label>
-              <textarea
-                name="descEs"
-                rows={2}
-                value={descEs}
-                onChange={(e) => setDescEs(e.target.value)}
-                placeholder="Resumen de responsabilidades..."
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                Bullet Points (EN — 1 per line)
+                Bullet Points (1 per line)
               </label>
               <textarea
                 name="pointsEn"
@@ -407,20 +378,6 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 value={pointsEn}
                 onChange={(e) => setPointsEn(e.target.value)}
                 placeholder="One achievement or task per line..."
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                Bullet Points (ES — 1 per line)
-              </label>
-              <textarea
-                name="pointsEs"
-                rows={3}
-                value={pointsEs}
-                onChange={(e) => setPointsEs(e.target.value)}
-                placeholder="Un logro o tarea por línea..."
                 className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
@@ -614,7 +571,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 </div>
 
                 <div className="text-sm font-medium text-[#c5c8cf]">
-                  {exp.roleEn} <span className="text-[#8a8f98]">/ {exp.roleEs}</span>
+                  {exp.roleEn}
                 </div>
 
                 <div className="text-xs font-mono text-[#8a8f98]">
@@ -648,7 +605,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 )}
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <span className="text-xs font-mono text-[#8a8f98] mr-1">#{exp.sortOrder}</span>
                 <button
                   type="button"

@@ -52,7 +52,7 @@ export default async function AdminMessagesPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {msg.status !== "read" && (
                   <ActionButton
                     action={updateSubmissionStatusAction.bind(null, msg.id, "read")}

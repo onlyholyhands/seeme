@@ -215,10 +215,10 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                  Tag (EN) *
+                  Tag *
                 </label>
                 <input
                   type="text"
@@ -231,40 +231,13 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
               </div>
               <div>
                 <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                  Tag (ES)
-                </label>
-                <input
-                  type="text"
-                  value={tagEs}
-                  onChange={(e) => setTagEs(e.target.value)}
-                  placeholder="STACK PRINCIPAL"
-                  className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                  Title (EN) *
+                  Title *
                 </label>
                 <input
                   type="text"
                   required
                   value={titleEn}
                   onChange={(e) => setTitleEn(e.target.value)}
-                  placeholder="Mobile Developer"
-                  className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                  Title (ES)
-                </label>
-                <input
-                  type="text"
-                  value={titleEs}
-                  onChange={(e) => setTitleEs(e.target.value)}
                   placeholder="Mobile Developer"
                   className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
                 />
@@ -303,7 +276,7 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                Items (EN, one per line) *
+                Items (one per line) *
               </label>
               <textarea
                 rows={5}
@@ -311,19 +284,6 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
                 value={itemsEn}
                 onChange={(e) => setItemsEn(e.target.value)}
                 placeholder={"Kotlin\nSwift\nJetpack Compose"}
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none font-mono"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
-                Items (ES, one per line)
-              </label>
-              <textarea
-                rows={4}
-                value={itemsEs}
-                onChange={(e) => setItemsEs(e.target.value)}
-                placeholder="Defaults to English items if left empty"
                 className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none font-mono"
               />
             </div>
@@ -384,7 +344,7 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
                 isEditing ? "border-[#3B82F6]" : "border-[#1f222a]"
               }`}
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
                   {card.iconUrl && (
                     <div className="w-10 h-10 rounded-xl bg-[#14161c] border border-[#1f222a] flex items-center justify-center shrink-0">
@@ -406,7 +366,7 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <span className="text-xs text-[#8a8f98] font-mono mr-1">
                     #{card.sortOrder}
                   </span>

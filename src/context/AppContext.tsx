@@ -1,12 +1,8 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { translations, Lang } from "../data/translations";
 
 interface AppContextType {
-  lang: Lang;
-  toggleLang: () => void;
-  t: (key: string) => string;
   accent: string;
   setAccent: (color: string) => void;
   juicy: number;
@@ -22,12 +18,6 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("fp_lang") as Lang) || "en";
-    }
-    return "en";
-  });
   const [accent, setAccent] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("fp_accent") || "#3B82F6";
@@ -54,20 +44,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   });
   const [tweaksOpen, setTweaksOpen] = useState(false);
 
-  const t = (key: string): string => {
-    const dict = (translations[lang] || translations.en) as Record<string, string>;
-    return dict[key] || key;
-  };
-
   useEffect(() => {
     document.documentElement.style.setProperty("--accent", accent);
     localStorage.setItem("fp_accent", accent);
   }, [accent]);
 
   useEffect(() => {
-    localStorage.setItem("fp_lang", lang);
-    document.documentElement.lang = lang;
-  }, [lang]);
+    document.documentElement.lang = "en";
+  }, []);
 
   useEffect(() => {
     localStorage.setItem("fp_juicy", String(juicy));
@@ -94,14 +78,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("message", handler);
   }, []);
 
-  const toggleLang = () => setLang((prev) => (prev === "en" ? "es" : "en"));
-
   return (
     <AppContext.Provider
       value={{
-        lang,
-        toggleLang,
-        t,
         accent,
         setAccent,
         juicy,

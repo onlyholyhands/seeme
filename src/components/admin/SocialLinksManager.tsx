@@ -258,7 +258,7 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
           return (
             <div
               key={link.id}
-              className={`p-5 rounded-2xl bg-[#0f1115] border transition flex items-center justify-between gap-4 ${
+              className={`p-5 rounded-2xl bg-[#0f1115] border transition flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 isEditing ? "border-[#3B82F6]/60 bg-[#3B82F6]/5" : "border-[#1f222a]"
               }`}
             >
@@ -286,7 +286,7 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
                 </a>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <span className="text-xs font-mono text-[#8a8f98] mr-1">
                   #{link.sortOrder}
                 </span>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { useApp } from "../context/AppContext";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
 interface NotifProps {
@@ -48,20 +47,15 @@ function NotificationCard({
 interface TimelineItemProps {
   children: React.ReactNode;
   notif?: {
-    appKey: string;
-    titleKey: string;
-    contentKey: string;
+    app: string;
+    title: string;
+    content: string;
     link?: string;
-    linkTextKey?: string;
-    app?: string;
-    title?: string;
-    content?: string;
     linkText?: string;
   };
-  t: (k: string) => string;
 }
 
-function TimelineItemWithNotif({ children, notif, t }: TimelineItemProps) {
+function TimelineItemWithNotif({ children, notif }: TimelineItemProps) {
   const [visible, setVisible] = useState(false);
   const itemRef = useRef<HTMLLIElement | null>(null);
 
@@ -86,12 +80,12 @@ function TimelineItemWithNotif({ children, notif, t }: TimelineItemProps) {
     <li className="t-item" data-reveal="true" ref={itemRef}>
       {notif && (
         <NotificationCard
-          appName={t(notif.appKey) || notif.app || ""}
-          title={t(notif.titleKey) || notif.title || ""}
-          content={t(notif.contentKey) || notif.content || ""}
-          time={t("notif_time")}
+          appName={notif.app}
+          title={notif.title}
+          content={notif.content}
+          time="2s ago"
           link={notif.link}
-          linkText={(notif.linkTextKey ? t(notif.linkTextKey) : "") || notif.linkText}
+          linkText={notif.linkText}
           visible={visible}
         />
       )}
@@ -100,7 +94,7 @@ function TimelineItemWithNotif({ children, notif, t }: TimelineItemProps) {
   );
 }
 
-function CollapsibleInternship({ t }: { t: (k: string) => string }) {
+function CollapsibleInternship() {
   const [expanded, setExpanded] = useState(false);
   return (
     <div
@@ -137,7 +131,7 @@ function CollapsibleInternship({ t }: { t: (k: string) => string }) {
         onClick={() => setExpanded((r) => !r)}
       >
         <div className="t-role" style={{ fontSize: 18 }}>
-          {t("exp1_intern_role")}
+          Android Developer Internship
         </div>
         <svg
           className="chevron"
@@ -158,10 +152,10 @@ function CollapsibleInternship({ t }: { t: (k: string) => string }) {
       </div>
       <div className="collapsible-content">
         <ul className="t-points" style={{ fontSize: 14 }}>
-          <li>{t("exp1_intern_p1")}</li>
-          <li>{t("exp1_intern_p2")}</li>
-          <li>{t("exp1_intern_p3")}</li>
-          <li>{t("exp1_intern_p4")}</li>
+          <li>Immersed in production software workflows and team delivery cycles.</li>
+          <li>Translated product requirements into MVVM modules and RESTful integrations.</li>
+          <li>Participated in agile reviews and architecture discussions with senior engineers.</li>
+          <li>Built disciplined habits around SOLID principles, testing, and Git flow.</li>
         </ul>
         <div className="t-tags" style={{ marginTop: 16 }}>
           <span>Git</span>
@@ -175,7 +169,6 @@ function CollapsibleInternship({ t }: { t: (k: string) => string }) {
 }
 
 export function Experience() {
-  const { t } = useApp();
   const revealRef = useScrollReveal<HTMLElement>();
 
   return (
@@ -183,27 +176,23 @@ export function Experience() {
       <div className="section-inner">
         <div className="section-head">
           <span className="section-num mono">02</span>
-          <span className="section-tag mono">{t("s_exp_tag")}</span>
+          <span className="section-tag mono">— EXPERIENCE</span>
         </div>
         <h2 className="h-display" data-reveal="true">
-          <span>{t("exp_h1")} </span>
-          <span className="serif italic">{t("exp_h2")} </span>
-          <span>{t("exp_h3")}</span>
+          <span>Where I&apos;ve been </span>
+          <span className="serif italic">solving </span>
+          <span>problems.</span>
         </h2>
         <div className="exp-subsection">
-          <h3 className="sub-h mono">{t("exp_work_h")}</h3>
+          <h3 className="sub-h mono">{"// WORK EXPERIENCE"}</h3>
           <ol className="timeline">
             <TimelineItemWithNotif
-              t={t}
               notif={{
-                appKey: "notif_app_milestone",
-                titleKey: "exp1_notif_title",
-                contentKey: "exp1_notif_content",
-                link: "#",
-                linkTextKey: "notif_link_repo",
                 app: "Milestone",
                 title: "First App Shipped! 🚀",
-                content: "Enterprise module is officially live.",
+                content: "Enterprise module is officially live in production.",
+                link: "#",
+                linkText: "View Repo on GitHub",
               }}
             >
               <div className="t-year mono">JAN 2026 — MAY 2026</div>
@@ -211,7 +200,7 @@ export function Experience() {
                 <span className="t-dot" />
               </div>
               <div className="t-body">
-                <div className="t-role">{t("exp1_role")}</div>
+                <div className="t-role">Android Developer</div>
                 <div className="t-company">
                   Viewnext <span className="muted">· IBM Group</span>{" "}
                   <span className="chip">Málaga</span>
@@ -224,12 +213,22 @@ export function Experience() {
                     margin: "12px 0 16px",
                   }}
                 >
-                  {t("exp1_desc")}
+                  Engineered maintainable Android solutions aligned with enterprise domain rules
+                  and agile delivery standards.
                 </p>
                 <ul className="t-points">
-                  <li dangerouslySetInnerHTML={{ __html: t("exp1_p2") }} />
-                  <li dangerouslySetInnerHTML={{ __html: t("exp1_p3") }} />
-                  <li dangerouslySetInnerHTML={{ __html: t("exp1_p5") }} />
+                  <li>
+                    <b>Domain &amp; Architecture:</b> Applied Clean Architecture across multi-module
+                    boundaries to isolate business logic from framework details.
+                  </li>
+                  <li>
+                    <b>Reactive UI:</b> Built state-driven interfaces with Jetpack Compose, custom
+                    navigation, and predictable unidirectional data flow.
+                  </li>
+                  <li>
+                    <b>Data Strategy:</b> Orchestrated asynchronous streams with Coroutines and
+                    Flow, pairing Room local caching with Retrofit APIs.
+                  </li>
                 </ul>
                 <div className="t-tags" style={{ marginTop: 16 }}>
                   <span>Kotlin</span>
@@ -238,19 +237,15 @@ export function Experience() {
                   <span>Jetpack Compose</span>
                   <span>Mockk</span>
                 </div>
-                <CollapsibleInternship t={t} />
+                <CollapsibleInternship />
               </div>
             </TimelineItemWithNotif>
 
             <TimelineItemWithNotif
-              t={t}
               notif={{
-                appKey: "notif_app_devops",
-                titleKey: "exp2_notif_title",
-                contentKey: "exp2_notif_content",
                 app: "DevOps Lab",
                 title: "Pipeline Green ✅",
-                content: "100 consecutive successful builds.",
+                content: "100 consecutive successful builds in automated CI.",
               }}
             >
               <div className="t-year mono">2025</div>
@@ -258,7 +253,7 @@ export function Experience() {
                 <span className="t-dot" />
               </div>
               <div className="t-body">
-                <div className="t-role">{t("exp2_role")}</div>
+                <div className="t-role">Mobile DevOps &amp; Infrastructure Lab</div>
                 <div className="t-company">Personal Project</div>
                 <p
                   style={{
@@ -267,14 +262,18 @@ export function Experience() {
                     lineHeight: 1.55,
                     margin: "12px 0 16px",
                   }}
-                  dangerouslySetInnerHTML={{ __html: t("exp2_p1") }}
-                />
+                >
+                  <b>Description:</b> Built an automated build-and-release environment simulating
+                  production mobile delivery pipelines.
+                </p>
                 <ul className="t-points">
-                  <li>{t("exp2_p2")}</li>
-                  <li>{t("exp2_p3")}</li>
-                  <li style={{ marginTop: 8 }} dangerouslySetInnerHTML={{ __html: t("exp2_p4") }} />
-                  <li>{t("exp2_p5")}</li>
-                  <li>{t("exp2_p6")}</li>
+                  <li>Configured Linux VMs to host CI runners and artifact repositories.</li>
+                  <li>Orchestrated Jenkins pipelines triggered by Git hooks for automated checks and APK builds.</li>
+                  <li style={{ marginTop: 8 }}>
+                    <b>Achievements:</b> Automated the full build-test-deploy loop with Jenkins and Docker.
+                  </li>
+                  <li>Eliminated manual setup drift by scripting server provisioning in Bash.</li>
+                  <li>Implemented centralized logging to surface build failures quickly.</li>
                 </ul>
                 <div className="t-tags" style={{ marginTop: 16 }}>
                   <span>Jenkins</span>
@@ -289,19 +288,15 @@ export function Experience() {
         </div>
 
         <div className="exp-subsection" style={{ marginTop: 80 }}>
-          <h3 className="sub-h mono">{t("exp_edu_h")}</h3>
+          <h3 className="sub-h mono">{"// EDUCATION"}</h3>
           <ol className="timeline">
             <TimelineItemWithNotif
-              t={t}
               notif={{
-                appKey: "notif_app_achievement",
-                titleKey: "edu1_notif_title",
-                contentKey: "edu1_notif_content",
-                link: "#",
-                linkTextKey: "notif_link_edu",
                 app: "Achievement",
                 title: "DAM Degree Unlocked! 🎓",
                 content: "Final Project graded 10/10.",
+                link: "#",
+                linkText: "View Final Project",
               }}
             >
               <div className="t-year mono">2026</div>
@@ -309,13 +304,13 @@ export function Experience() {
                 <span className="t-dot" />
               </div>
               <div className="t-body">
-                <div className="t-role">{t("edu1_role")}</div>
+                <div className="t-role">Multiplatform App Development (DAM)</div>
                 <div className="t-company">
                   Higher Tech Education <span className="chip">Degree</span>
                 </div>
                 <ul className="t-points" style={{ marginTop: 14 }}>
-                  <li>{t("edu1_p1")}</li>
-                  <li>{t("edu1_p2")}</li>
+                  <li>Focused on software engineering fundamentals, domain modeling, and multiplatform architecture.</li>
+                  <li>Delivered intensive native projects in Kotlin (Android) and Swift (iOS).</li>
                 </ul>
                 <div className="t-tags" style={{ marginTop: 16 }}>
                   <span>Kotlin</span>

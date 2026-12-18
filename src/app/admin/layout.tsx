@@ -36,7 +36,7 @@ export default async function AdminLayout({
     <div className="admin-root min-h-screen bg-[#090909] text-[#F4F5F0] flex flex-col md:flex-row font-[family-name:var(--font-sans)]">
       <AdminSidebar logoutAction={logoutAction} />
       {/* MAIN CONTENT AREA */}
-      <main className="flex-1 overflow-y-auto p-6 md:p-10 max-w-6xl">{children}</main>
+      <main className="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 md:p-10 max-w-6xl">{children}</main>
       <AdminToaster />
     </div>
   );

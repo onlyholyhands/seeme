@@ -430,7 +430,7 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                   return (
                     <div
                       key={skill.id}
-                      className={`px-6 py-3.5 flex items-center justify-between gap-4 transition ${
+                      className={`px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
                         isEditing ? "bg-[#3B82F6]/10" : "hover:bg-[#ffffff04]"
                       }`}
                     >
@@ -454,7 +454,7 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <span className="text-xs text-[#8a8f98] font-mono mr-1">
                           #{skill.sortOrder}
                         </span>

@@ -259,22 +259,11 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
         <h3 className="font-semibold text-lg text-[#F4F5F0]">Descriptions & Story</h3>
 
         <div>
-          <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Short Description (EN)</label>
+          <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Short Description</label>
           <textarea
             name="shortDescEn"
             rows={2}
             defaultValue={initialData?.shortDescEn || ""}
-            required
-            className="w-full p-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Short Description (ES)</label>
-          <textarea
-            name="shortDescEs"
-            rows={2}
-            defaultValue={initialData?.shortDescEs || ""}
             required
             className="w-full p-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
           />

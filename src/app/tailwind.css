@@ -233,6 +233,9 @@
   .top-0 {
     top: 0px;
   }
+  .isolate {
+    isolation: isolate;
+  }
   .z-40 {
     z-index: 40;
   }
@@ -582,6 +585,9 @@
   .border-\[\#3B82F6\] {
     border-color: #3B82F6;
   }
+  .border-\[\#3B82F6\]\/30 {
+    border-color: color-mix(in oklab, #3B82F6 30%, transparent);
+  }
   .border-\[\#3B82F6\]\/60 {
     border-color: color-mix(in oklab, #3B82F6 60%, transparent);
   }
@@ -764,6 +770,9 @@
   }
   .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
   }
   .py-3\.5 {
     padding-block: calc(var(--spacing) * 3.5);
@@ -1110,6 +1119,12 @@
     .sm\:items-start {
       align-items: flex-start;
     }
+    .sm\:p-6 {
+      padding: calc(var(--spacing) * 6);
+    }
+    .sm\:px-6 {
+      padding-inline: calc(var(--spacing) * 6);
+    }
     .sm\:text-5xl {
       font-size: var(--text-5xl);
       line-height: var(--tw-leading, var(--text-5xl--line-height));
@@ -1125,6 +1140,12 @@
     }
     .md\:mt-0 {
       margin-top: 0px;
+    }
+    .md\:block {
+      display: block;
+    }
+    .md\:hidden {
+      display: none;
     }
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));

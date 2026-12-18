@@ -389,10 +389,6 @@ video {
     display: grid
 }
 
-.hidden {
-    display: none
-}
-
 .transform {
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
 }
@@ -1225,8 +1221,16 @@ button {
         text-align: center
     }
 
+    .ref-title .nm-line {
+        margin-inline: auto
+    }
+
     .ref-bullets {
-        align-items: center
+        align-items: flex-start;
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+        text-align: left
     }
 
     .ref-ctas {
@@ -1265,11 +1269,37 @@ button {
 
     .hero-ref {
         min-height: auto;
-        padding: 120px 20px 60px
+        padding: 104px 16px 52px
     }
 
     .ref-title {
-        font-size: clamp(42px, 12vw, 56px)
+        font-size: clamp(32px, 9.5vw, 50px);
+        line-height: 1.06;
+        letter-spacing: -.03em;
+        margin-bottom: 14px
+    }
+
+    .ref-title .nm-line {
+        max-width: 100%
+    }
+
+    .ref-sub {
+        font-size: 15px;
+        margin-bottom: 24px
+    }
+
+    .ref-bullets {
+        gap: 12px;
+        margin-bottom: 28px
+    }
+
+    .ref-bullets li {
+        font-size: 14px;
+        gap: 10px
+    }
+
+    .ref-ctas {
+        margin-bottom: 28px
     }
 }
 
@@ -2528,6 +2558,9 @@ button {
 .email-cta {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    box-sizing: border-box;
     gap: 24px;
     padding: 26px 42px;
     background: #ffffff08;
@@ -2556,6 +2589,8 @@ button {
     background: linear-gradient(to right, #fff, var(--muted));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    min-width: 0;
+    overflow-wrap: anywhere;
     transition: all .4s
 }
 
@@ -2669,7 +2704,27 @@ button {
     }
 
     .email-cta {
-        padding: 20px 32px
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        padding: 16px 18px;
+        border-radius: 24px;
+        font-size: clamp(14px, 3.8vw, 18px);
+        margin-bottom: 48px
+    }
+
+    .email-cta:hover {
+        transform: translateY(-2px)
+    }
+
+    .email-cta .em-arrow {
+        font-size: 20px;
+        flex-shrink: 0
+    }
+
+    .email-cta .em-copy {
+        flex-shrink: 0
     }
 }
 

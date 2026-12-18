@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useApp } from "../context/AppContext";
 
 export function Navbar() {
-  const { lang, toggleLang, t } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
 
@@ -31,11 +29,11 @@ export function Navbar() {
   }, []);
 
   const links = [
-    { href: "#about", label: t("nav_about") },
-    { href: "#experience", label: t("nav_experience") },
-    { href: "#projects", label: t("nav_projects") },
-    { href: "#resume", label: t("nav_resume") },
-    { href: "#contact", label: t("nav_contact") },
+    { href: "#about", label: "About Me" },
+    { href: "#experience", label: "Experience" },
+    { href: "#projects", label: "Projects" },
+    { href: "#resume", label: "Resume" },
+    { href: "#contact", label: "Contact" },
   ];
 
   return (
@@ -61,13 +59,6 @@ export function Navbar() {
         ))}
       </nav>
       <div className="nav-right">
-        <button className="lang" aria-label="Toggle language" onClick={toggleLang}>
-          <span data-active={lang === "en" ? "true" : "false"}>EN</span>
-          <span className="sep" data-active="false">
-            /
-          </span>
-          <span data-active={lang === "es" ? "true" : "false"}>ES</span>
-        </button>
         <a href="#contact" className="cta-sm" draggable="false">
           <span>Let&apos;s talk</span>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
