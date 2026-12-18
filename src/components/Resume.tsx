@@ -105,7 +105,7 @@ export function Resume({
               </a>
               <a
                 href={pdfLink}
-                download="Resume_Francisco_Pacheco_Mobile_Engineer.pdf"
+                download="Resume_Eze_Joel_Mobile_Engineer.pdf"
                 className="cta-ghost"
                 draggable="false"
               >

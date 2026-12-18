@@ -1,7 +1,23 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { ProjectForm } from "@/components/admin/ProjectForm";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const project = await prisma.project.findUnique({
+    where: { id },
+    select: { title: true },
+  });
+  return {
+    title: project ? `Edit ${project.title}` : "Edit Project",
+  };
+}
 
 export default async function EditProjectPage({
   params,

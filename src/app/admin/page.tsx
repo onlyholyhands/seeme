@@ -1,6 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+
+export const metadata: Metadata = {
+  title: "Overview",
+};
 
 export default async function AdminDashboardPage() {
   const [

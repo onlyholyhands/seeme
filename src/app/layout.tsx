@@ -22,9 +22,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Francisco Pacheco — Mobile Kotlin Developer",
+  title: "Eze Joel — Mobile Kotlin Developer",
   description:
-    "Portfolio of Francisco Pacheco, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
+    "Portfolio of Eze Joel, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
   icons: {
     icon: "/img/logo/fp_with_bg.png",
   },

@@ -36,7 +36,7 @@ export function Contact({
   const liRef = useMagnetic(0.35);
 
   const contactEmail = settings?.email || "franciscopachecojob@gmail.com";
-  const copyrightText = settings?.copyright || "© 2026 · FRANCISCO PACHECO · MÁLAGA";
+  const copyrightText = settings?.copyright || "© 2026 · EZE JOEL";
 
   useCanvasWave(canvasRef, sectionRef);
 

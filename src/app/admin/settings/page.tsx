@@ -1,6 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { SettingsForm } from "@/components/admin/SettingsForm";
+
+export const metadata: Metadata = {
+  title: "Settings",
+};
 
 export default async function AdminSettingsPage() {
   const settings = await prisma.siteSettings.findUnique({

@@ -1,6 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { SocialLinksManager } from "@/components/admin/SocialLinksManager";
+
+export const metadata: Metadata = {
+  title: "Social Links",
+};
 
 export default async function AdminSocialLinksPage() {
   const links = await prisma.socialLink.findMany({

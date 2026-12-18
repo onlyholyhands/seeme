@@ -1,6 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { ExperienceManager } from "@/components/admin/ExperienceManager";
+
+export const metadata: Metadata = {
+  title: "Experience",
+};
 
 export default async function AdminExperiencePage() {
   const experiences = await prisma.experience.findMany({

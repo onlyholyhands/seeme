@@ -17,7 +17,7 @@ export function About({ settings }: { settings?: AboutSettings | null }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const revealRef = useScrollReveal<HTMLElement>();
 
-  const ownerName = settings?.ownerName || "Francisco Pacheco";
+  const ownerName = settings?.ownerName || "Eze Joel";
   const statusDisplay =
     (lang === "es" ? settings?.statusEs : settings?.statusEn) || t("about_status");
 
@@ -60,7 +60,7 @@ export function About({ settings }: { settings?: AboutSettings | null }) {
             <div className="card-head">
               <div className="avatar-wrap">
                 <div className="avatar">
-                  <img src="/img/avatar.png" alt="Francisco Pacheco" />
+                  <img src="/img/avatar.png" alt="Eze Joel" />
                 </div>
               </div>
               <div>

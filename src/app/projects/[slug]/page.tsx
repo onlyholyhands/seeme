@@ -1,9 +1,25 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project || project.status !== "published") {
+    return { title: "Project — Eze Joel" };
+  }
+  return {
+    title: `${project.title} — Eze Joel`,
+  };
+}
 
 export default async function ProjectDetailPage({
   params,

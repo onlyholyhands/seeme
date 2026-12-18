@@ -1,6 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { ProjectForm } from "@/components/admin/ProjectForm";
+
+export const metadata: Metadata = {
+  title: "New Project",
+};
 
 export default async function NewProjectPage() {
   const skills = await prisma.skill.findMany({

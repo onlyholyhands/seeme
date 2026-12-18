@@ -19,7 +19,7 @@ model AdminUser {
 
 model SiteSettings {
   id             String   @id @default("default")
-  ownerName      String   @default("Francisco Pacheco")
+  ownerName      String   @default("Eze Joel")
   headline       String   @default("Mobile Software Engineer")
   bioEn          String   @default("")
   bioEs          String   @default("")
@@ -28,9 +28,9 @@ model SiteSettings {
   statusEn       String   @default("Open to work")
   statusEs       String   @default("Disponible")
   resumeUrl      String   @default("/docs/Resume_Francisco_Pacheco_Mobile_Engineer.pdf")
-  copyright      String   @default("© 2026 · FRANCISCO PACHECO · MÁLAGA")
-  seoTitle       String   @default("Francisco Pacheco — Mobile Kotlin Developer")
-  seoDescription String   @default("Portfolio of Francisco Pacheco, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.")
+  copyright      String   @default("© 2026 · EZE JOEL")
+  seoTitle       String   @default("Eze Joel — Mobile Kotlin Developer")
+  seoDescription String   @default("Portfolio of Eze Joel, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.")
   updatedAt      DateTime @updatedAt
 }
 

@@ -97,7 +97,7 @@ export function SettingsForm({
             <input
               type="text"
               name="ownerName"
-              defaultValue={settings?.ownerName || "Francisco Pacheco"}
+              defaultValue={settings?.ownerName || "Eze Joel"}
               required
               className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
             />
@@ -233,7 +233,7 @@ export function SettingsForm({
               type="text"
               name="copyright"
               defaultValue={
-                settings?.copyright || "© 2026 · FRANCISCO PACHECO · MÁLAGA"
+                settings?.copyright || "© 2026 · EZE JOEL"
               }
               required
               className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none font-mono"
@@ -249,7 +249,7 @@ export function SettingsForm({
               name="seoTitle"
               defaultValue={
                 settings?.seoTitle ||
-                "Francisco Pacheco — Mobile Kotlin Developer"
+                "Eze Joel — Mobile Kotlin Developer"
               }
               required
               className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
@@ -265,7 +265,7 @@ export function SettingsForm({
               name="seoDescription"
               defaultValue={
                 settings?.seoDescription ||
-                "Portfolio of Francisco Pacheco, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture."
+                "Portfolio of Eze Joel, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture."
               }
               required
               className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"

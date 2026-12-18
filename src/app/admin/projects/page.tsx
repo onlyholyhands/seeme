@@ -1,8 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { deleteProjectAction } from "@/lib/actions";
 import { ActionButton } from "@/components/admin/ActionButton";
+
+export const metadata: Metadata = {
+  title: "Projects",
+};
 
 export default async function AdminProjectsPage() {
   const projects = await prisma.project.findMany({

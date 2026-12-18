@@ -1,7 +1,12 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { updateSubmissionStatusAction, deleteSubmissionAction } from "@/lib/actions";
 import { ActionButton } from "@/components/admin/ActionButton";
+
+export const metadata: Metadata = {
+  title: "Messages",
+};
 
 export default async function AdminMessagesPage() {
   const messages = await prisma.contactSubmission.findMany({

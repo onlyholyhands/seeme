@@ -28,7 +28,7 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      ownerName: "Francisco Pacheco",
+      ownerName: "Eze Joel",
       headline: "Mobile Software Engineer",
       bioEn: "Mobile Developer based in Málaga, deeply focused on building modern Android experiences with Kotlin and Jetpack Compose.",
       bioEs: "Desarrollador Mobile afincado en Málaga, enfocado en construir experiencias Android modernas con Kotlin y Jetpack Compose.",
@@ -37,9 +37,9 @@ async function main() {
       statusEn: "Open to work",
       statusEs: "Disponible",
       resumeUrl: "/docs/Resume_Francisco_Pacheco_Mobile_Engineer.pdf",
-      copyright: "© 2026 · FRANCISCO PACHECO · MÁLAGA",
-      seoTitle: "Francisco Pacheco — Mobile Kotlin Developer",
-      seoDescription: "Portfolio of Francisco Pacheco, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
+      copyright: "© 2026 · EZE JOEL",
+      seoTitle: "Eze Joel — Mobile Kotlin Developer",
+      seoDescription: "Portfolio of Eze Joel, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
     },
   });
   console.log("Site settings seeded.");
@@ -315,7 +315,7 @@ async function main() {
   // 6. Social Links
   const socialLinks = [
     { platform: "GitHub", url: "https://github.com/pach24", label: "@pach24", sortOrder: 1, isVisible: true },
-    { platform: "LinkedIn", url: "https://www.linkedin.com/in/franciscopachecogomez/", label: "Francisco Pacheco", sortOrder: 2, isVisible: true },
+    { platform: "LinkedIn", url: "https://www.linkedin.com/in/franciscopachecogomez/", label: "Eze Joel", sortOrder: 2, isVisible: true },
   ];
 
   for (const link of socialLinks) {

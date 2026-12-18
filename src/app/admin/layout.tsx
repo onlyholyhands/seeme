@@ -1,11 +1,19 @@
 import "./admin.css";
 import React from "react";
+import type { Metadata } from "next";
 import { getCurrentAdmin } from "@/lib/auth";
 import { logoutAction } from "@/lib/actions";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminToaster } from "@/components/admin/AdminToaster";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Admin — Eze Joel",
+    template: "%s — Eze Joel",
+  },
+};
 
 export default async function AdminLayout({
   children,

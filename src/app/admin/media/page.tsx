@@ -1,6 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { MediaGalleryClient } from "@/components/admin/MediaGalleryClient";
+
+export const metadata: Metadata = {
+  title: "Media Library",
+};
 
 export default async function AdminMediaPage() {
   const [assets, skills] = await Promise.all([

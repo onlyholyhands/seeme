@@ -1,6 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { ResumeCardsManager } from "@/components/admin/ResumeCardsManager";
+
+export const metadata: Metadata = {
+  title: "Resume Cards",
+};
 
 export default async function AdminResumePage() {
   const cards = await prisma.resumeCard.findMany({

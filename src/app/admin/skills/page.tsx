@@ -1,6 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { SkillsManager } from "@/components/admin/SkillsManager";
+
+export const metadata: Metadata = {
+  title: "Skills",
+};
 
 export default async function AdminSkillsPage() {
   const [skills, skillIcons] = await Promise.all([
