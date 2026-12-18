@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { toast } from "sonner";
-import { Asterisk } from "@phosphor-icons/react";
 import { loginAction } from "@/lib/actions";
 
 export default function LoginPage() {
@@ -46,8 +46,14 @@ export default function LoginPage() {
     <div className="min-h-screen bg-canvas text-ink flex items-center justify-center p-6">
       <div className="w-full max-w-md bg-paper border border-hairline rounded-2xl p-8">
         <div className="mb-7">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-ink mb-4">
-            <Asterisk size={16} weight="bold" className="text-accent" />
+          <div className="inline-flex items-center gap-2.5 text-sm font-semibold text-ink mb-4">
+            <Image
+              src="/img/logo/Logo_with_letters_EOJ_fb15ab21.png"
+              alt="EOJ Logo"
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded-[6px] object-contain"
+            />
             <span>Eze Joel CMS</span>
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-ink">

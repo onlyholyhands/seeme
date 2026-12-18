@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Asterisk, List, X } from "@phosphor-icons/react";
+import Image from "next/image";
+import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about" },
@@ -50,9 +51,15 @@ export function Navbar({ ownerName }: { ownerName: string }) {
       <div className="mx-auto grid h-20 max-w-6xl grid-cols-2 items-center px-6 md:grid-cols-[auto_1fr_auto] lg:px-8">
         <a
           href="#top"
-          className="inline-flex items-center gap-2 justify-self-start text-base font-semibold tracking-tight text-ink whitespace-nowrap"
+          className="inline-flex items-center gap-2.5 justify-self-start text-base font-semibold tracking-tight text-ink whitespace-nowrap"
         >
-          <Asterisk size={16} weight="bold" className="text-accent" />
+          <Image
+            src="/img/logo/Logo_with_letters_EOJ_fb15ab21.png"
+            alt="EOJ Logo"
+            width={28}
+            height={28}
+            className="h-7 w-7 rounded-[6px] object-contain"
+          />
           <span>{ownerName}</span>
         </a>
 

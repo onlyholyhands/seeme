@@ -28,7 +28,9 @@ export const metadata: Metadata = {
   description:
     "Portfolio of Eze Joel (Francisco Pacheco), Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
   icons: {
-    icon: "/img/logo/fp_with_bg.png",
+    icon: "/img/logo/Logo_with_letters_EOJ_fb15ab21.png",
+    shortcut: "/img/logo/Logo_with_letters_EOJ_fb15ab21.png",
+    apple: "/img/logo/Logo_with_letters_EOJ_fb15ab21.png",
   },
 };
 

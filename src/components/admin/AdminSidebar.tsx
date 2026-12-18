@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   ArrowSquareOut,
-  Asterisk,
   Briefcase,
   CaretLeft,
   CaretRight,
@@ -90,7 +90,13 @@ export function AdminSidebar({
             href="/admin"
             className="flex items-center gap-2 font-semibold text-sm text-ink min-w-0"
           >
-            <Asterisk size={16} weight="bold" className="text-accent shrink-0" />
+            <Image
+              src="/img/logo/Logo_with_letters_EOJ_fb15ab21.png"
+              alt="EOJ Logo"
+              width={24}
+              height={24}
+              className="h-6 w-6 rounded-[5px] object-contain shrink-0"
+            />
             <div className="min-w-0">
               <span className="block truncate">Eze Joel CMS</span>
               <span className="block text-xs font-normal text-muted truncate">
@@ -168,7 +174,13 @@ export function AdminSidebar({
             className="flex items-center gap-2 font-semibold text-sm text-ink min-w-0"
             title="Portfolio CMS Overview"
           >
-            <Asterisk size={16} weight="bold" className="text-accent shrink-0" />
+            <Image
+              src="/img/logo/Logo_with_letters_EOJ_fb15ab21.png"
+              alt="EOJ Logo"
+              width={24}
+              height={24}
+              className="h-6 w-6 rounded-[5px] object-contain shrink-0"
+            />
             {!isCollapsed && <span className="truncate">Eze Joel CMS</span>}
           </Link>
 
