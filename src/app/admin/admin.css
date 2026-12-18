@@ -1,0 +1,167 @@
+/* Pach CMS Admin Stylesheet */
+
+.admin-root {
+  --admin-bg: #090909;
+  --admin-sidebar: #0d0f13;
+  --admin-card: #111317;
+  --admin-card-alt: #0f1115;
+  --admin-border: #1f222a;
+  --admin-border-subtle: #2a2e38;
+  --admin-fg: #F4F5F0;
+  --admin-muted: #8a8f98;
+  --admin-accent: #3B82F6;
+
+  color-scheme: dark;
+  background-color: var(--admin-bg);
+  color: var(--admin-fg);
+}
+
+/* Sidebar sizing & states */
+.admin-sidebar {
+  width: 256px;
+  min-width: 256px;
+  max-width: 256px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              min-width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              max-width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: hidden;
+}
+
+.admin-sidebar.collapsed {
+  width: 76px !important;
+  min-width: 76px !important;
+  max-width: 76px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    position: static !important;
+  }
+}
+
+/* Custom subtle scrollbar for admin panels */
+.admin-root *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-root *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-root *::-webkit-scrollbar-thumb {
+  background: var(--admin-border-subtle);
+  border-radius: 4px;
+}
+
+.admin-root *::-webkit-scrollbar-thumb:hover {
+  background: var(--admin-muted);
+}
+
+.admin-root * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--admin-border-subtle) transparent;
+}
+
+/* Universal Form Field Sizing & Normalization across all Admin screens */
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+.admin-root select {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 44px;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 12px;
+  background-color: #090909;
+  border: 1px solid #1f222a;
+  color: #F4F5F0;
+  display: block;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-root select {
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.admin-root input[type="file"] {
+  height: auto;
+  min-height: auto;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+}
+
+.admin-root textarea {
+  min-height: 100px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 12px;
+  background-color: #090909;
+  border: 1px solid #1f222a;
+  color: #F4F5F0;
+  display: block;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+/* Login specific inputs */
+.admin-root .admin-login-input {
+  height: 48px;
+  min-height: 48px;
+  line-height: 48px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+/* Focus and active states */
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):focus,
+.admin-root select:focus,
+.admin-root textarea:focus {
+  border-color: var(--admin-accent);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--admin-accent);
+  background-color: #0b0c10;
+}
+
+/* Checkbox refinement */
+.admin-root input[type="checkbox"] {
+  accent-color: var(--admin-accent);
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+/* Admin table formatting */
+.admin-root table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.admin-root thead th {
+  letter-spacing: 0.05em;
+}
+
+.admin-root tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+/* Sidebar navigation active / hover feedback */
+.admin-root aside nav a {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}

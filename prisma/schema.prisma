@@ -1,0 +1,237 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSettings {
+  id             String   @id @default("default")
+  ownerName      String   @default("Francisco Pacheco")
+  headline       String   @default("Mobile Software Engineer")
+  bioEn          String   @default("")
+  bioEs          String   @default("")
+  location       String   @default("Málaga, ES")
+  email          String   @default("franciscopachecojob@gmail.com")
+  statusEn       String   @default("Open to work")
+  statusEs       String   @default("Disponible")
+  resumeUrl      String   @default("/docs/Resume_Francisco_Pacheco_Mobile_Engineer.pdf")
+  copyright      String   @default("© 2026 · FRANCISCO PACHECO · MÁLAGA")
+  seoTitle       String   @default("Francisco Pacheco — Mobile Kotlin Developer")
+  seoDescription String   @default("Portfolio of Francisco Pacheco, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.")
+  updatedAt      DateTime @updatedAt
+}
+
+model Project {
+  id          String         @id @default(uuid())
+  title       String
+  slug        String         @unique
+  tagKey      String         @default("ENTERPRISE · 2026")
+  shortDescEn String
+  shortDescEs String
+  fullDescEn  String?
+  fullDescEs  String?
+  category    String         @default("Mobile")
+  status      String         @default("published") // draft, published, archived
+  isFeatured  Boolean        @default(false)
+  coverImage  String
+  sortOrder   Int            @default(0)
+  liveUrl     String?
+  githubUrl   String?
+  problem     String?
+  approach    String?
+  solution    String?
+  outcomes    String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  publishedAt DateTime?
+  images      ProjectImage[]
+  skills      ProjectSkill[]
+
+  @@index([status])
+  @@index([sortOrder])
+}
+
+model ProjectImage {
+  id        String  @id @default(uuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  caption   String?
+  sortOrder Int     @default(0)
+
+  @@index([projectId])
+}
+
+model Skill {
+  id          String         @id @default(uuid())
+  name        String         @unique
+  category    String         @default("Languages & Frameworks")
+  icon        String?
+  proficiency String?
+  isFeatured  Boolean        @default(true)
+  sortOrder   Int            @default(0)
+  projects    ProjectSkill[]
+
+  @@index([category])
+  @@index([sortOrder])
+}
+
+model ProjectSkill {
+  projectId String
+  skillId   String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  skill     Skill   @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, skillId])
+  @@index([skillId])
+}
+
+model Experience {
+  id            String   @id @default(uuid())
+  type          String   @default("work") // work, education, devops
+  roleEn        String
+  roleEs        String
+  company       String
+  location      String?
+  startDate     String
+  endDate       String
+  isCurrent     Boolean  @default(false)
+  descEn        String?
+  descEs        String?
+  pointsEn      String? // JSON string array
+  pointsEs      String? // JSON string array
+  tags          String? // JSON string array
+  sortOrder     Int      @default(0)
+  isPublished   Boolean  @default(true)
+  notifTitle    String?
+  notifContent  String?
+  notifApp      String?
+  notifLink     String?
+  notifLinkText String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@index([isPublished])
+}
+
+model Achievement {
+  id            String   @id @default(uuid())
+  titleEn       String
+  titleEs       String
+  descriptionEn String?
+  descriptionEs String?
+  date          String?
+  category      String   @default("Certification")
+  link          String?
+  sortOrder     Int      @default(0)
+  isPublished   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model Service {
+  id            String   @id @default(uuid())
+  titleEn       String
+  titleEs       String
+  descriptionEn String?
+  descriptionEs String?
+  icon          String?
+  sortOrder     Int      @default(0)
+  isPublished   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model SocialLink {
+  id        String   @id @default(uuid())
+  platform  String
+  url       String
+  label     String
+  sortOrder Int      @default(0)
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model ContactSubmission {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  status    String   @default("new") // new, read, replied, archived
+  createdAt DateTime @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Testimonial {
+  id          String   @id @default(uuid())
+  authorName  String
+  roleCompany String
+  quote       String
+  avatarUrl   String?
+  sourceUrl   String?
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished])
+}
+
+model MediaAsset {
+  id           String   @id @default(uuid())
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  url          String
+  altText      String?
+  kind         String   @default("media") // media, skill-icon
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([kind])
+}
+
+model ResumeCard {
+  id          String   @id @default(uuid())
+  tagEn       String
+  tagEs       String
+  titleEn     String
+  titleEs     String
+  iconUrl     String?
+  itemsEn     String   // JSON string array
+  itemsEs     String   // JSON string array
+  isFeatured  Boolean  @default(false)
+  isPublished Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@index([isPublished])
+}
