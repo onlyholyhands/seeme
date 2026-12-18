@@ -86,14 +86,14 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-12 px-4 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white font-medium text-sm transition flex items-center justify-center disabled:opacity-50 mt-4 cursor-pointer"
+            className="admin-btn admin-btn-primary w-full !h-12 !min-h-[48px] mt-4"
           >
             {loading ? "Authenticating..." : "Sign In"}
           </button>
         </form>
 
         <div className="mt-8 pt-6 border-t border-[#1f222a] text-center">
-          <Link href="/" className="text-xs text-[#8a8f98] hover:text-[#F4F5F0] transition">
+          <Link href="/" className="admin-btn admin-btn-sm admin-btn-secondary">
             ← Return to public portfolio
           </Link>
         </div>

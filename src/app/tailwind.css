@@ -8,12 +8,10 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-red-300: oklch(80.8% 0.114 19.571);
     --color-red-400: oklch(70.4% 0.191 22.216);
     --color-red-500: oklch(63.7% 0.237 25.331);
     --color-yellow-400: oklch(85.2% 0.199 91.936);
     --color-yellow-500: oklch(79.5% 0.184 86.047);
-    --color-green-300: oklch(87.1% 0.15 154.449);
     --color-green-400: oklch(79.2% 0.209 151.711);
     --color-green-500: oklch(72.3% 0.219 149.579);
     --color-blue-400: oklch(70.7% 0.165 254.624);
@@ -316,6 +314,9 @@
   .aspect-video {
     aspect-ratio: var(--aspect-video);
   }
+  .\!h-12 {
+    height: calc(var(--spacing) * 12) !important;
+  }
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
@@ -351,6 +352,9 @@
   }
   .h-full {
     height: 100%;
+  }
+  .\!min-h-\[48px\] {
+    min-height: 48px !important;
   }
   .min-h-screen {
     min-height: 100vh;
@@ -584,9 +588,6 @@
   .border-\[\#ffffff10\] {
     border-color: #ffffff10;
   }
-  .border-\[\#ffffff15\] {
-    border-color: #ffffff15;
-  }
   .border-blue-500\/20 {
     border-color: color-mix(in srgb, oklch(62.3% 0.214 259.815) 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -763,9 +764,6 @@
   }
   .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
-  }
-  .py-3 {
-    padding-block: calc(var(--spacing) * 3);
   }
   .py-3\.5 {
     padding-block: calc(var(--spacing) * 3.5);
@@ -1046,17 +1044,6 @@
     .hover\:border-\[\#ffffff10\]:hover {
       border-color: #ffffff10;
     }
-    .hover\:border-white\/20:hover {
-      border-color: color-mix(in srgb, #fff 20%, transparent);
-    }
-    @supports (color: color-mix(in lab, red, red)) {
-      .hover\:border-white\/20:hover {
-        border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
-      }
-    }
-    .hover\:bg-\[\#3B82F6\]\/25:hover {
-      background-color: color-mix(in oklab, #3B82F6 25%, transparent);
-    }
     .hover\:bg-\[\#ffffff0a\]:hover {
       background-color: #ffffff0a;
     }
@@ -1065,9 +1052,6 @@
     }
     .hover\:bg-\[\#ffffff08\]:hover {
       background-color: #ffffff08;
-    }
-    .hover\:bg-\[\#ffffff15\]:hover {
-      background-color: #ffffff15;
     }
     .hover\:bg-blue-600:hover {
       background-color: var(--color-blue-600);
@@ -1080,14 +1064,6 @@
         background-color: color-mix(in oklab, var(--color-red-500) 10%, transparent);
       }
     }
-    .hover\:bg-red-500\/20:hover {
-      background-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 20%, transparent);
-    }
-    @supports (color: color-mix(in lab, red, red)) {
-      .hover\:bg-red-500\/20:hover {
-        background-color: color-mix(in oklab, var(--color-red-500) 20%, transparent);
-      }
-    }
     .hover\:text-\[\#3B82F6\]:hover {
       color: #3B82F6;
     }
@@ -1096,12 +1072,6 @@
     }
     .hover\:text-blue-400:hover {
       color: var(--color-blue-400);
-    }
-    .hover\:text-green-300:hover {
-      color: var(--color-green-300);
-    }
-    .hover\:text-red-300:hover {
-      color: var(--color-red-300);
     }
     .hover\:text-red-400:hover {
       color: var(--color-red-400);
@@ -1126,9 +1096,6 @@
   .focus\:outline-none:focus {
     --tw-outline-style: none;
     outline-style: none;
-  }
-  .disabled\:opacity-50:disabled {
-    opacity: 50%;
   }
   @media (width >= 40rem) {
     .sm\:grid-cols-2 {

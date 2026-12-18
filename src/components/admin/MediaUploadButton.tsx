@@ -65,7 +65,7 @@ export default function MediaUploadButton({
         type="button"
         disabled={uploading}
         onClick={() => fileInputRef.current?.click()}
-        className="py-2.5 px-4 rounded-xl bg-[#3B82F6] hover:bg-blue-600 disabled:opacity-50 text-white font-medium text-sm transition flex items-center gap-2 cursor-pointer"
+        className="admin-btn admin-btn-primary"
       >
         <span>{uploading ? "Uploading..." : label}</span>
       </button>

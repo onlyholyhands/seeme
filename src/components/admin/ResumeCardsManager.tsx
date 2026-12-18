@@ -201,7 +201,7 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
               <button
                 type="button"
                 onClick={() => resetForm()}
-                className="text-xs text-[#8a8f98] hover:text-[#F4F5F0] px-2.5 py-1 rounded-lg bg-[#ffffff0a] hover:bg-[#ffffff15] transition cursor-pointer"
+                className="admin-btn admin-btn-xs admin-btn-secondary"
               >
                 Cancel
               </button>
@@ -287,7 +287,7 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
                   type="button"
                   disabled={uploadingIcon}
                   onClick={() => iconUploadRef.current?.click()}
-                  className="text-xs text-[#3B82F6] hover:underline disabled:opacity-50 cursor-pointer"
+                  className="admin-btn admin-btn-xs admin-btn-accent-soft"
                 >
                   {uploadingIcon ? "Uploading..." : "+ Upload image"}
                 </button>
@@ -364,7 +364,7 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
             <button
               type="submit"
               disabled={saving}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white font-medium text-sm transition disabled:opacity-50 cursor-pointer"
+              className="admin-btn admin-btn-primary w-full"
             >
               {saving ? "Saving..." : editingId ? "Save Changes" : "Add Resume Card"}
             </button>
@@ -414,10 +414,8 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
                     type="button"
                     disabled={togglingId === card.id}
                     onClick={() => handleTogglePublished(card)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer disabled:opacity-50 ${
-                      card.isPublished
-                        ? "bg-[#3B82F6]/15 text-[#3B82F6] hover:bg-[#3B82F6]/25"
-                        : "bg-[#ffffff0a] text-[#8a8f98] hover:text-[#F4F5F0]"
+                    className={`admin-btn admin-btn-sm ${
+                      card.isPublished ? "admin-btn-accent-soft" : "admin-btn-secondary"
                     }`}
                   >
                     {togglingId === card.id
@@ -429,10 +427,8 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
                   <button
                     type="button"
                     onClick={() => startEdit(card)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
-                      isEditing
-                        ? "bg-[#3B82F6] text-white"
-                        : "bg-[#ffffff0a] hover:bg-[#ffffff15] text-[#F4F5F0]"
+                    className={`admin-btn admin-btn-sm ${
+                      isEditing ? "admin-btn-primary" : "admin-btn-secondary"
                     }`}
                   >
                     {isEditing ? "Editing" : "Edit"}
@@ -441,7 +437,7 @@ export function ResumeCardsManager({ cards }: { cards: ResumeCardRecord[] }) {
                     type="button"
                     disabled={deletingId === card.id}
                     onClick={() => handleDelete(card)}
-                    className="px-2.5 py-1.5 text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition disabled:opacity-50 cursor-pointer"
+                    className="admin-btn admin-btn-sm admin-btn-danger"
                   >
                     {deletingId === card.id ? "..." : "Delete"}
                   </button>

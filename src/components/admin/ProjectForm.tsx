@@ -336,10 +336,8 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
                 type="button"
                 key={s.id}
                 onClick={() => toggleSkill(s.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
-                  active
-                    ? "bg-[#3B82F6] text-white border-[#3B82F6]"
-                    : "bg-[#090909] text-[#8a8f98] border-[#1f222a] hover:border-white/20"
+                className={`admin-btn admin-btn-sm ${
+                  active ? "admin-btn-primary" : "admin-btn-secondary"
                 }`}
               >
                 {s.name}
@@ -381,14 +379,14 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-3 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white font-medium text-sm transition cursor-pointer disabled:opacity-50"
+          className="admin-btn admin-btn-primary px-6"
         >
           {loading ? "Saving Project..." : "Save Project"}
         </button>
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-6 py-3 rounded-xl bg-[#ffffff0a] hover:bg-[#ffffff15] text-[#8a8f98] hover:text-white font-medium text-sm transition cursor-pointer"
+          className="admin-btn admin-btn-secondary px-6"
         >
           Cancel
         </button>

@@ -55,7 +55,7 @@ export default async function AdminMessagesPage() {
                     pendingLabel="..."
                     successMessage="Message marked as read."
                     errorMessage="Failed to update message status."
-                    className="px-2.5 py-1 text-xs rounded bg-[#16181f] border border-[#2a2e39] text-[#c5c8cf] hover:text-white transition"
+                    variant="secondary"
                   />
                 )}
 
@@ -66,7 +66,7 @@ export default async function AdminMessagesPage() {
                     pendingLabel="..."
                     successMessage="Message marked as replied."
                     errorMessage="Failed to update message status."
-                    className="px-2.5 py-1 text-xs rounded bg-[#16181f] border border-[#2a2e39] text-green-400 hover:text-green-300 transition"
+                    variant="success"
                   />
                 )}
 
@@ -76,7 +76,7 @@ export default async function AdminMessagesPage() {
                   pendingLabel="..."
                   successMessage="Message deleted."
                   errorMessage="Failed to delete message."
-                  className="px-2.5 py-1 text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded transition"
+                  variant="danger"
                 />
               </div>
             </div>

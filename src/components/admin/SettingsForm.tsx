@@ -192,7 +192,7 @@ export function SettingsForm({
                 type="button"
                 disabled={uploadingResume}
                 onClick={() => resumeUploadRef.current?.click()}
-                className="px-4 py-2 rounded-lg bg-[#ffffff0a] hover:bg-[#ffffff15] border border-[#2a2e39] text-sm font-medium text-[#F4F5F0] transition disabled:opacity-50 cursor-pointer shrink-0"
+                className="admin-btn admin-btn-secondary shrink-0"
               >
                 {uploadingResume ? "Uploading..." : "Upload PDF"}
               </button>
@@ -277,7 +277,7 @@ export function SettingsForm({
           <button
             type="submit"
             disabled={saving}
-            className="py-2.5 px-6 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white font-medium text-sm transition disabled:opacity-50 cursor-pointer"
+            className="admin-btn admin-btn-primary px-6"
           >
             {saving ? "Saving..." : "Save Settings"}
           </button>

@@ -69,19 +69,19 @@ export default async function AdminDashboardPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/admin/projects/new"
-            className="px-4 py-2.5 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-sm font-medium transition"
+            className="admin-btn admin-btn-primary"
           >
             + New Project
           </Link>
           <Link
             href="/admin/settings"
-            className="px-4 py-2.5 rounded-xl bg-[#ffffff0a] hover:bg-[#ffffff15] border border-[#ffffff15] text-sm font-medium transition"
+            className="admin-btn admin-btn-secondary"
           >
             Edit Settings & Bio
           </Link>
           <Link
             href="/admin/media"
-            className="px-4 py-2.5 rounded-xl bg-[#ffffff0a] hover:bg-[#ffffff15] border border-[#ffffff15] text-sm font-medium transition"
+            className="admin-btn admin-btn-secondary"
           >
             Upload Media
           </Link>
@@ -94,7 +94,7 @@ export default async function AdminDashboardPage() {
         <div className="p-6 rounded-2xl bg-[#111317] border border-[#1f222a]">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold">Recent Projects</h3>
-            <Link href="/admin/projects" className="text-xs text-[#3B82F6] hover:underline">
+            <Link href="/admin/projects" className="admin-btn admin-btn-xs admin-btn-secondary">
               View all
             </Link>
           </div>
@@ -120,7 +120,7 @@ export default async function AdminDashboardPage() {
                   </span>
                   <Link
                     href={`/admin/projects/${p.id}`}
-                    className="text-xs px-2.5 py-1 rounded-lg bg-[#ffffff0a] hover:bg-[#ffffff15] transition"
+                    className="admin-btn admin-btn-sm admin-btn-secondary"
                   >
                     Edit
                   </Link>
@@ -134,7 +134,7 @@ export default async function AdminDashboardPage() {
         <div className="p-6 rounded-2xl bg-[#111317] border border-[#1f222a]">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold">Recent Inquiries</h3>
-            <Link href="/admin/messages" className="text-xs text-[#3B82F6] hover:underline">
+            <Link href="/admin/messages" className="admin-btn admin-btn-xs admin-btn-secondary">
               View all
             </Link>
           </div>

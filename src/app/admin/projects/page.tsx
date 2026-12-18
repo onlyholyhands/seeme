@@ -23,7 +23,7 @@ export default async function AdminProjectsPage() {
         </div>
         <Link
           href="/admin/projects/new"
-          className="px-4 py-2.5 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-sm font-medium transition"
+          className="admin-btn admin-btn-primary"
         >
           + New Project
         </Link>
@@ -91,14 +91,14 @@ export default async function AdminProjectsPage() {
                       <Link
                         href={`/projects/${project.slug}`}
                         target="_blank"
-                        className="p-2 rounded-lg bg-[#ffffff0a] hover:bg-[#ffffff15] text-[#8a8f98] hover:text-white transition"
+                        className="admin-btn admin-btn-sm admin-btn-secondary"
                         title="Preview public page"
                       >
                         ↗
                       </Link>
                       <Link
                         href={`/admin/projects/${project.id}`}
-                        className="px-3 py-1.5 rounded-lg bg-[#ffffff0a] hover:bg-[#ffffff15] text-xs font-medium transition"
+                        className="admin-btn admin-btn-sm admin-btn-secondary"
                       >
                         Edit
                       </Link>
@@ -108,7 +108,7 @@ export default async function AdminProjectsPage() {
                         pendingLabel="..."
                         successMessage={`Deleted "${project.title}".`}
                         errorMessage="Failed to delete project."
-                        className="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-medium transition"
+                        variant="danger"
                       />
                     </div>
                   </td>
