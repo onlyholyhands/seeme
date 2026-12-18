@@ -120,7 +120,7 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-8 max-w-4xl">
       {error && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-[#9e2a2b] text-sm">
           {error}
         </div>
       )}
@@ -128,32 +128,32 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
       {initialData?.id && <input type="hidden" name="id" value={initialData.id} />}
 
       {/* CORE DETAILS */}
-      <div className="p-6 rounded-2xl bg-[#111317] border border-[#1f222a] space-y-5">
-        <h3 className="font-semibold text-lg text-[#F4F5F0]">Basic Information</h3>
+      <div className="p-6 rounded-2xl bg-paper border border-hairline space-y-5">
+        <h3 className="font-semibold text-lg text-ink">Basic Information</h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Title</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Title</label>
             <input
               type="text"
               name="title"
               value={title}
               onChange={handleTitleChange}
               required
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
               placeholder="e.g. QORA"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Slug</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Slug</label>
             <input
               type="text"
               name="slug"
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
               required
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] font-mono focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink font-mono focus:outline-none focus:border-accent transition"
               placeholder="qora"
             />
           </div>
@@ -161,21 +161,21 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Category</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Category</label>
             <input
               type="text"
               name="category"
               defaultValue={initialData?.category || "Mobile"}
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Status</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Status</label>
             <select
               name="status"
               defaultValue={initialData?.status || "published"}
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
             >
               <option value="published">Published</option>
               <option value="draft">Draft</option>
@@ -184,22 +184,22 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Tag Label</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Tag Label</label>
             <input
               type="text"
               name="tagKey"
               defaultValue={initialData?.tagKey || "ENTERPRISE · 2026"}
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Sort Order</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Sort Order</label>
             <input
               name="sortOrder"
               type="number"
               defaultValue={initialData?.sortOrder || 0}
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
             />
           </div>
         </div>
@@ -211,7 +211,7 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
             value="true"
             defaultChecked={initialData?.isFeatured ?? true}
             id="isFeatured"
-            className="w-4 h-4 rounded bg-[#090909] border-[#1f222a] text-[#3B82F6] focus:ring-0"
+            className="w-4 h-4 rounded bg-canvas border-hairline text-accent focus:ring-0"
           />
           <label htmlFor="isFeatured" className="text-sm font-medium">
             Featured on Homepage
@@ -220,8 +220,8 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
       </div>
 
       {/* COVER IMAGE */}
-      <div className="p-6 rounded-2xl bg-[#111317] border border-[#1f222a] space-y-4">
-        <h3 className="font-semibold text-lg text-[#F4F5F0]">Cover Image</h3>
+      <div className="p-6 rounded-2xl bg-paper border border-hairline space-y-4">
+        <h3 className="font-semibold text-lg text-ink">Cover Image</h3>
         <div className="flex flex-col md:flex-row items-start md:items-center gap-5">
           {coverImage ? (
             <img
@@ -230,7 +230,7 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
               className="w-32 h-20 rounded-xl object-cover bg-black border border-white/10 shrink-0"
             />
           ) : (
-            <div className="w-32 h-20 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs text-[#8a8f98] shrink-0">
+            <div className="w-32 h-20 rounded-xl bg-surface border border-white/10 flex items-center justify-center text-xs text-muted shrink-0">
               No Image
             </div>
           )}
@@ -241,72 +241,72 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
               value={coverImage}
               onChange={(e) => setCoverImage(e.target.value)}
               required
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
               placeholder="/img/projects/cover.png or upload a new file below"
             />
             <input
               type="file"
               accept="image/*"
               onChange={handleFileUpload}
-              className="text-xs text-[#8a8f98] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-[#ffffff0a] file:text-white hover:file:bg-[#ffffff15] file:cursor-pointer"
+              className="text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-surface file:text-white hover:file:bg-[#ffffff15] file:cursor-pointer"
             />
           </div>
         </div>
       </div>
 
       {/* DESCRIPTIONS */}
-      <div className="p-6 rounded-2xl bg-[#111317] border border-[#1f222a] space-y-5">
-        <h3 className="font-semibold text-lg text-[#F4F5F0]">Descriptions & Story</h3>
+      <div className="p-6 rounded-2xl bg-paper border border-hairline space-y-5">
+        <h3 className="font-semibold text-lg text-ink">Descriptions & Story</h3>
 
         <div>
-          <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Short Description</label>
+          <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Short Description</label>
           <textarea
             name="shortDescEn"
             rows={2}
             defaultValue={initialData?.shortDescEn || ""}
             required
-            className="w-full p-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+            className="w-full p-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Problem Statement</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Problem Statement</label>
             <textarea
               name="problem"
               rows={3}
               defaultValue={initialData?.problem || ""}
-              className="w-full p-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full p-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
               placeholder="Operational challenge or need addressed"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Engineering Approach</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Engineering Approach</label>
             <textarea
               name="approach"
               rows={3}
               defaultValue={initialData?.approach || ""}
-              className="w-full p-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full p-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
               placeholder="Architectural design choices"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Implemented Solution</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Implemented Solution</label>
             <textarea
               name="solution"
               rows={3}
               defaultValue={initialData?.solution || ""}
-              className="w-full p-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full p-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
               placeholder="Core implemented capabilities"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Outcomes & Status</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Outcomes & Status</label>
             <textarea
               name="outcomes"
               rows={3}
               defaultValue={initialData?.outcomes || ""}
-              className="w-full p-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full p-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
               placeholder="Measured impact, benchmarks or milestones"
             />
           </div>
@@ -314,9 +314,9 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
       </div>
 
       {/* SKILLS ASSOCIATIONS */}
-      <div className="p-6 rounded-2xl bg-[#111317] border border-[#1f222a] space-y-4">
-        <h3 className="font-semibold text-lg text-[#F4F5F0]">Associated Skills</h3>
-        <p className="text-xs text-[#8a8f98]">Select the technologies utilized in this project.</p>
+      <div className="p-6 rounded-2xl bg-paper border border-hairline space-y-4">
+        <h3 className="font-semibold text-lg text-ink">Associated Skills</h3>
+        <p className="text-xs text-muted">Select the technologies utilized in this project.</p>
         <div className="flex flex-wrap gap-2 pt-2">
           {allSkills.map((s) => {
             const active = selectedSkills.includes(s.id);
@@ -337,26 +337,26 @@ export function ProjectForm({ initialData, allSkills }: ProjectFormProps) {
       </div>
 
       {/* LINKS */}
-      <div className="p-6 rounded-2xl bg-[#111317] border border-[#1f222a] space-y-4">
-        <h3 className="font-semibold text-lg text-[#F4F5F0]">External Links</h3>
+      <div className="p-6 rounded-2xl bg-paper border border-hairline space-y-4">
+        <h3 className="font-semibold text-lg text-ink">External Links</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">Live Demo URL</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">Live Demo URL</label>
             <input
               type="text"
               name="liveUrl"
               defaultValue={initialData?.liveUrl || ""}
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
               placeholder="https://..."
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase text-[#8a8f98] mb-2 tracking-wider">GitHub / Repo URL</label>
+            <label className="block text-xs font-mono uppercase text-muted mb-2 tracking-wider">GitHub / Repo URL</label>
             <input
               type="text"
               name="githubUrl"
               defaultValue={initialData?.githubUrl || ""}
-              className="w-full h-11 px-4 rounded-xl bg-[#090909] border border-[#1f222a] text-sm text-[#F4F5F0] focus:outline-none focus:border-[#3B82F6] transition"
+              className="w-full h-11 px-4 rounded-xl bg-canvas border border-hairline text-sm text-ink focus:outline-none focus:border-accent transition"
               placeholder="https://github.com/..."
             />
           </div>

@@ -87,11 +87,11 @@ export function SettingsForm({
   };
 
   return (
-    <div className="p-6 md:p-8 rounded-2xl bg-[#0f1115] border border-[#1f222a] max-w-4xl">
+    <div className="p-6 md:p-8 rounded-2xl bg-paper border border-hairline max-w-4xl">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               Owner Full Name
             </label>
             <input
@@ -99,12 +99,12 @@ export function SettingsForm({
               name="ownerName"
               defaultValue={settings?.ownerName || "Eze Joel"}
               required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               Professional Headline
             </label>
             <input
@@ -112,12 +112,12 @@ export function SettingsForm({
               name="headline"
               defaultValue={settings?.headline || "Mobile Software Engineer"}
               required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               Contact Email
             </label>
             <input
@@ -125,12 +125,12 @@ export function SettingsForm({
               name="email"
               defaultValue={settings?.email || "franciscopachecojob@gmail.com"}
               required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               Location
             </label>
             <input
@@ -138,12 +138,12 @@ export function SettingsForm({
               name="location"
               defaultValue={settings?.location || "Málaga, ES"}
               required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               Status Badge
             </label>
             <input
@@ -151,12 +151,12 @@ export function SettingsForm({
               name="statusEn"
               defaultValue={settings?.statusEn || "Open to work"}
               required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               Resume PDF Download Path / URL
             </label>
             <div className="flex flex-col sm:flex-row gap-2.5">
@@ -166,7 +166,7 @@ export function SettingsForm({
                 value={resumeUrl}
                 onChange={(e) => setResumeUrl(e.target.value)}
                 required
-                className="flex-1 px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none font-mono"
+                className="flex-1 px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none font-mono"
               />
               <input
                 ref={resumeUploadRef}
@@ -187,7 +187,7 @@ export function SettingsForm({
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               Bio
             </label>
             <textarea
@@ -195,12 +195,12 @@ export function SettingsForm({
               rows={3}
               defaultValue={settings?.bioEn || ""}
               placeholder="Personal bio description..."
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               Footer Copyright Text
             </label>
             <input
@@ -210,12 +210,12 @@ export function SettingsForm({
                 settings?.copyright || "© 2026 · EZE JOEL"
               }
               required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none font-mono"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none font-mono"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               SEO Meta Title
             </label>
             <input
@@ -226,12 +226,12 @@ export function SettingsForm({
                 "Eze Joel — Mobile Kotlin Developer"
               }
               required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
               SEO Meta Description
             </label>
             <input
@@ -242,12 +242,12 @@ export function SettingsForm({
                 "Portfolio of Eze Joel, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture."
               }
               required
-              className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#1f222a] flex justify-end">
+        <div className="pt-4 border-t border-hairline flex justify-end">
           <button
             type="submit"
             disabled={saving}

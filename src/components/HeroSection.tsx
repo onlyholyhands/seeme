@@ -186,7 +186,7 @@ export function HeroSection({
             </div>
           </div>
 
-          <div className="hero-reveal order-3 flex flex-col items-start md:col-span-3 md:items-end md:pt-12 md:text-right">
+          <div className="hero-reveal order-3 hidden flex-col items-start md:flex md:col-span-3 md:items-end md:pt-12 md:text-right">
             <ul className="space-y-2">
               {SPECIALTIES.map((item, idx) => (
                 <li key={item}>

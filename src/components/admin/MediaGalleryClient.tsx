@@ -92,7 +92,7 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Media Library</h1>
-          <p className="text-sm text-[#8a8f98] mt-1">
+          <p className="text-sm text-muted mt-1">
             {activeTab === "skill-icon"
               ? "Upload, update, and manage skill icons used in the portfolio."
               : "Upload and manage screenshots, mockups, and assets."}
@@ -106,7 +106,7 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
       </div>
 
       {/* TABS */}
-      <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-[#1f222a] pb-3">
+      <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-hairline pb-3">
         <button
           type="button"
           onClick={() => {
@@ -158,12 +158,12 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
           return (
             <div
               key={asset.id}
-              className="rounded-2xl bg-[#0f1115] border border-[#1f222a] overflow-hidden flex flex-col justify-between"
+              className="rounded-2xl bg-paper border border-hairline overflow-hidden flex flex-col justify-between"
             >
               <div
                 className={`${
                   activeTab === "skill-icon" ? "h-32 p-4" : "aspect-video"
-                } bg-[#14161c] relative flex items-center justify-center overflow-hidden border-b border-[#1f222a]`}
+                } bg-surface relative flex items-center justify-center overflow-hidden border-b border-hairline`}
               >
                 {asset.mimeType.startsWith("image/") ? (
                   <img
@@ -176,7 +176,7 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
                     }
                   />
                 ) : (
-                  <span className="text-xs font-mono uppercase text-[#8a8f98]">
+                  <span className="text-xs font-mono uppercase text-muted">
                     PDF / File
                   </span>
                 )}
@@ -186,7 +186,7 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
                 {isEditing ? (
                   <form onSubmit={(e) => handleSave(e, asset.id)} className="space-y-3">
                     <div>
-                      <label className="block text-xs text-[#8a8f98] mb-1">
+                      <label className="block text-xs text-muted mb-1">
                         Name
                       </label>
                       <input
@@ -194,11 +194,11 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
                         required
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#16181f] border border-[#2a2e39] text-xs text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-canvas border border-hairline text-xs text-ink focus:border-accent focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-[#8a8f98] mb-1">
+                      <label className="block text-xs text-muted mb-1">
                         Alt Text
                       </label>
                       <input
@@ -206,18 +206,18 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
                         value={editAltText}
                         onChange={(e) => setEditAltText(e.target.value)}
                         placeholder="Optional description"
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#16181f] border border-[#2a2e39] text-xs text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-canvas border border-hairline text-xs text-ink focus:border-accent focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-[#8a8f98] mb-1">
+                      <label className="block text-xs text-muted mb-1">
                         Replace File (Optional)
                       </label>
                       <input
                         type="file"
                         accept={activeTab === "skill-icon" ? "image/*" : "image/*,.pdf"}
                         onChange={(e) => setReplaceFile(e.target.files?.[0] || null)}
-                        className="w-full text-xs text-[#8a8f98] file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-[#ffffff0a] file:text-[#F4F5F0] file:text-xs cursor-pointer"
+                        className="w-full text-xs text-muted file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-surface file:text-ink file:text-xs cursor-pointer"
                       />
                     </div>
                     <div className="flex items-center gap-2 pt-1">
@@ -241,13 +241,13 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
                   <>
                     <div>
                       <div
-                        className="text-sm font-medium text-[#F4F5F0] truncate"
+                        className="text-sm font-medium text-ink truncate"
                         title={asset.originalName}
                       >
                         {asset.originalName}
                       </div>
                       {activeTab === "skill-icon" && (
-                        <div className="text-xs text-[#8a8f98] mt-1 truncate">
+                        <div className="text-xs text-muted mt-1 truncate">
                           {linkedSkills.length > 0
                             ? `Used by: ${linkedSkills.map((s) => s.name).join(", ")}`
                             : "Not assigned to any skill"}
@@ -255,12 +255,12 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-xs font-mono text-[#8a8f98]">
+                    <div className="flex items-center justify-between text-xs font-mono text-muted">
                       <span>{(asset.size / 1024).toFixed(1)} KB</span>
                       <span>{new Date(asset.createdAt).toLocaleDateString()}</span>
                     </div>
 
-                    <div className="pt-2 flex items-center justify-between gap-2 border-t border-[#1f222a]">
+                    <div className="pt-2 flex items-center justify-between gap-2 border-t border-hairline">
                       <button
                         type="button"
                         onClick={() => startEdit(asset)}
@@ -286,7 +286,7 @@ export function MediaGalleryClient({ assets, skills }: MediaGalleryClientProps) 
         })}
 
         {visibleAssets.length === 0 && (
-          <div className="col-span-full p-12 text-center rounded-2xl bg-[#0f1115] border border-[#1f222a] text-[#8a8f98] text-sm">
+          <div className="col-span-full p-12 text-center rounded-2xl bg-paper border border-hairline text-muted text-sm">
             {activeTab === "skill-icon"
               ? 'No skill icons uploaded yet. Click "Upload Skill Icon" to add icons.'
               : 'No media uploaded yet. Click "Upload Asset" to add images.'}

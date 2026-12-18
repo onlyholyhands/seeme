@@ -205,7 +205,7 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       {/* ADD / EDIT SKILL FORM */}
       <div className="lg:col-span-1" ref={formRef}>
-        <div className="p-6 rounded-2xl bg-[#0f1115] border border-[#1f222a]">
+        <div className="p-6 rounded-2xl bg-paper border border-hairline">
           <div className="flex items-center justify-between gap-3 mb-4">
             <h2 className="text-base font-semibold">
               {editingId ? "Edit Skill" : "Add New Skill"}
@@ -222,20 +222,20 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
           </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+            <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-[#9e2a2b] text-xs">
               {error}
             </div>
           )}
 
           {statusMessage && !error && (
-            <p className="mb-4 text-xs font-mono text-[#3B82F6]">
+            <p className="mb-4 text-xs font-mono text-accent">
               {statusMessage}
             </p>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Skill Name *
               </label>
               <input
@@ -245,12 +245,12 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Jetpack Compose"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Category *
               </label>
               <input
@@ -261,7 +261,7 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="e.g. Languages & Frameworks"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
               <datalist id="skill-categories">
                 {categories.map((cat) => (
@@ -271,7 +271,7 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Proficiency (Optional)
               </label>
               <input
@@ -280,13 +280,13 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                 value={proficiency}
                 onChange={(e) => setProficiency(e.target.value)}
                 placeholder="e.g. Advanced / 4+ yrs"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98]">
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted">
                   Skill Icon
                 </label>
                 <div className="flex items-center gap-2">
@@ -314,15 +314,15 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-5 gap-2 p-2.5 rounded-xl bg-[#16181f] border border-[#2a2e39]">
+              <div className="grid grid-cols-5 gap-2 p-2.5 rounded-xl bg-canvas border border-hairline">
                 <button
                   type="button"
                   onClick={() => setIcon("")}
                   title="No icon"
                   className={`h-10 rounded-lg border text-xs font-mono transition cursor-pointer flex items-center justify-center ${
                     !icon
-                      ? "border-[#3B82F6] bg-[#3B82F6]/15 text-[#F4F5F0]"
-                      : "border-[#2a2e39] text-[#8a8f98] hover:border-[#3f4454]"
+                      ? "border-accent bg-accent/15 text-ink"
+                      : "border-hairline text-muted hover:border-ink/40"
                   }`}
                 >
                   None
@@ -335,10 +335,10 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                       type="button"
                       onClick={() => setIcon(item.url)}
                       title={item.originalName}
-                      className={`h-10 rounded-lg border p-1.5 transition cursor-pointer flex items-center justify-center bg-[#0f1115] ${
+                      className={`h-10 rounded-lg border p-1.5 transition cursor-pointer flex items-center justify-center bg-paper ${
                         selected
-                          ? "border-[#3B82F6] ring-1 ring-[#3B82F6]"
-                          : "border-[#2a2e39] hover:border-[#3f4454]"
+                          ? "border-accent ring-1 ring-accent"
+                          : "border-hairline hover:border-ink/40"
                       }`}
                     >
                       <img
@@ -351,14 +351,14 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                 })}
               </div>
               {skillIcons.length === 0 && (
-                <p className="text-xs text-[#8a8f98] mt-1.5">
+                <p className="text-xs text-muted mt-1.5">
                   Upload an icon above or in Media Library → Skill Icons.
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Sort Order
               </label>
               <input
@@ -366,7 +366,7 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                 name="sortOrder"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(parseInt(e.target.value || "0", 10) || 0)}
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -377,9 +377,9 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                 name="isFeatured"
                 checked={isFeatured}
                 onChange={(e) => setIsFeatured(e.target.checked)}
-                className="rounded border-[#2a2e39] bg-[#16181f] text-[#3B82F6] focus:ring-0"
+                className="rounded border-hairline bg-canvas text-accent focus:ring-0"
               />
-              <label htmlFor="isFeatured" className="text-xs text-[#8a8f98]">
+              <label htmlFor="isFeatured" className="text-xs text-muted">
                 Feature in public portfolio skills list
               </label>
             </div>
@@ -413,30 +413,30 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
           return (
             <div
               key={cat}
-              className="rounded-2xl bg-[#0f1115] border border-[#1f222a] overflow-hidden"
+              className="rounded-2xl bg-paper border border-hairline overflow-hidden"
             >
-              <div className="px-6 py-4 border-b border-[#1f222a] bg-[#14161c] flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#8a8f98]">
+              <div className="px-6 py-4 border-b border-hairline bg-surface flex items-center justify-between">
+                <span className="text-xs font-mono uppercase tracking-wider text-muted">
                   {cat}
                 </span>
-                <span className="text-xs font-mono text-[#8a8f98]">
+                <span className="text-xs font-mono text-muted">
                   {categorySkills.length} {categorySkills.length === 1 ? "skill" : "skills"}
                 </span>
               </div>
 
-              <div className="divide-y divide-[#1f222a]">
+              <div className="divide-y divide-hairline">
                 {categorySkills.map((skill) => {
                   const isEditing = editingId === skill.id;
                   return (
                     <div
                       key={skill.id}
                       className={`px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
-                        isEditing ? "bg-[#3B82F6]/10" : "hover:bg-[#ffffff04]"
+                        isEditing ? "bg-accent/10" : "hover:bg-surface/60"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         {skill.icon && (
-                          <div className="w-8 h-8 rounded-lg bg-[#14161c] border border-[#1f222a] flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-surface border border-hairline flex items-center justify-center shrink-0">
                             <img
                               src={skill.icon}
                               alt={skill.name}
@@ -444,18 +444,18 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
                             />
                           </div>
                         )}
-                        <span className="text-sm font-medium text-[#F4F5F0] truncate">
+                        <span className="text-sm font-medium text-ink truncate">
                           {skill.name}
                         </span>
                         {skill.proficiency && (
-                          <span className="text-xs text-[#8a8f98] font-mono shrink-0">
+                          <span className="text-xs text-muted font-mono shrink-0">
                             ({skill.proficiency})
                           </span>
                         )}
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        <span className="text-xs text-[#8a8f98] font-mono mr-1">
+                        <span className="text-xs text-muted font-mono mr-1">
                           #{skill.sortOrder}
                         </span>
                         <button
@@ -499,7 +499,7 @@ export function SkillsManager({ skills, skillIcons }: SkillsManagerProps) {
         })}
 
         {skills.length === 0 && (
-          <div className="p-8 text-center rounded-2xl bg-[#0f1115] border border-[#1f222a] text-[#8a8f98] text-sm">
+          <div className="p-8 text-center rounded-2xl bg-paper border border-hairline text-muted text-sm">
             No skills added yet. Use the form on the left to add skills.
           </div>
         )}

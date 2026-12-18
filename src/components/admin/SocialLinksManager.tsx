@@ -128,7 +128,7 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       {/* ADD / EDIT SOCIAL LINK FORM */}
       <div className="lg:col-span-1" ref={formRef}>
-        <div className="p-6 rounded-2xl bg-[#0f1115] border border-[#1f222a]">
+        <div className="p-6 rounded-2xl bg-paper border border-hairline">
           <div className="flex items-center justify-between gap-3 mb-4">
             <h2 className="text-base font-semibold">
               {editingId ? "Edit Social Link" : "Add Social Link"}
@@ -145,20 +145,20 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
           </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+            <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-[#9e2a2b] text-xs">
               {error}
             </div>
           )}
 
           {statusMessage && !error && (
-            <p className="mb-4 text-xs font-mono text-[#3B82F6]">
+            <p className="mb-4 text-xs font-mono text-accent">
               {statusMessage}
             </p>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Platform Name *
               </label>
               <input
@@ -168,12 +168,12 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
                 value={platform}
                 onChange={(e) => setPlatform(e.target.value)}
                 placeholder="e.g. GitHub / LinkedIn"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Label *
               </label>
               <input
@@ -183,12 +183,12 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
                 placeholder="e.g. GitHub"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 URL *
               </label>
               <input
@@ -198,12 +198,12 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://..."
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none font-mono"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Sort Order
               </label>
               <input
@@ -211,7 +211,7 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
                 name="sortOrder"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(parseInt(e.target.value || "0", 10) || 0)}
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -222,9 +222,9 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
                 name="isVisible"
                 checked={isVisible}
                 onChange={(e) => setIsVisible(e.target.checked)}
-                className="rounded border-[#2a2e39] bg-[#16181f] text-[#3B82F6] focus:ring-0"
+                className="rounded border-hairline bg-canvas text-accent focus:ring-0"
               />
-              <label htmlFor="isVisible" className="text-xs text-[#8a8f98]">
+              <label htmlFor="isVisible" className="text-xs text-muted">
                 Visible on public site
               </label>
             </div>
@@ -258,20 +258,20 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
           return (
             <div
               key={link.id}
-              className={`p-5 rounded-2xl bg-[#0f1115] border transition flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                isEditing ? "border-[#3B82F6]/60 bg-[#3B82F6]/5" : "border-[#1f222a]"
+              className={`p-5 rounded-2xl bg-paper border transition flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                isEditing ? "border-accent/60 bg-accent/5" : "border-hairline"
               }`}
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-3">
-                  <span className="text-base font-bold text-[#F4F5F0]">
+                  <span className="text-base font-bold text-ink">
                     {link.label}
                   </span>
-                  <span className="text-xs font-mono text-[#8a8f98]">
+                  <span className="text-xs font-mono text-muted">
                     ({link.platform})
                   </span>
                   {!link.isVisible && (
-                    <span className="text-xs font-mono text-red-400">
+                    <span className="text-xs font-mono text-[#9e2a2b]">
                       Hidden
                     </span>
                   )}
@@ -280,14 +280,14 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-mono text-[#8a8f98] hover:text-[#3B82F6] truncate max-w-sm block mt-1"
+                  className="text-xs font-mono text-muted hover:text-accent truncate max-w-sm block mt-1"
                 >
                   {link.url}
                 </a>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <span className="text-xs font-mono text-[#8a8f98] mr-1">
+                <span className="text-xs font-mono text-muted mr-1">
                   #{link.sortOrder}
                 </span>
                 <button
@@ -313,7 +313,7 @@ export function SocialLinksManager({ links }: SocialLinksManagerProps) {
         })}
 
         {links.length === 0 && (
-          <div className="p-8 text-center rounded-2xl bg-[#0f1115] border border-[#1f222a] text-[#8a8f98] text-sm">
+          <div className="p-8 text-center rounded-2xl bg-paper border border-hairline text-muted text-sm">
             No social links configured yet.
           </div>
         )}

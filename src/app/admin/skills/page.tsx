@@ -29,7 +29,7 @@ export default async function AdminSkillsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Skills & Tech Stack</h1>
-          <p className="text-sm text-[#8a8f98] mt-1">
+          <p className="text-sm text-muted mt-1">
             Manage technical proficiencies, assign skill icons, and choose which skills are displayed.
           </p>
         </div>

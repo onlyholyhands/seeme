@@ -44,7 +44,7 @@ export default async function EditProjectPage({
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Edit Project</h1>
-        <p className="text-[#8a8f98] mt-1">Update case study details, stack, and outcomes.</p>
+        <p className="text-muted mt-1">Update case study details, stack, and outcomes.</p>
       </div>
 
       <ProjectForm initialData={project} allSkills={skills} />

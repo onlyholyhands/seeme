@@ -17,7 +17,7 @@ export default async function AdminMessagesPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-2xl font-bold tracking-tight">Contact Submissions</h1>
-        <p className="text-sm text-[#8a8f98] mt-1">
+        <p className="text-sm text-muted mt-1">
           Review messages and inquiries submitted via the public contact endpoint.
         </p>
       </div>
@@ -26,25 +26,25 @@ export default async function AdminMessagesPage() {
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className="p-6 rounded-2xl bg-[#0f1115] border border-[#1f222a] space-y-4"
+            className="p-6 rounded-2xl bg-paper border border-hairline space-y-4"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1f222a] pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-4">
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="text-base font-bold text-[#F4F5F0]">{msg.name}</span>
+                  <span className="text-base font-bold text-ink">{msg.name}</span>
                   <span
                     className={`text-xs font-mono px-2 py-0.5 rounded ${
                       msg.status === "new"
                         ? "bg-blue-500/10 text-blue-400"
                         : msg.status === "replied"
-                        ? "bg-green-500/10 text-green-400"
-                        : "bg-[#ffffff0a] text-[#8a8f98]"
+                        ? "bg-[#edf5ef] text-[#1f5c36]"
+                        : "bg-surface text-muted"
                     }`}
                   >
                     {msg.status}
                   </span>
                 </div>
-                <div className="text-xs text-[#8a8f98] font-mono mt-0.5">
+                <div className="text-xs text-muted font-mono mt-0.5">
                   <a href={`mailto:${msg.email}`} className="hover:text-blue-400">
                     {msg.email}
                   </a>{" "}
@@ -87,19 +87,19 @@ export default async function AdminMessagesPage() {
             </div>
 
             {msg.subject && (
-              <div className="text-sm font-semibold text-[#F4F5F0]">
+              <div className="text-sm font-semibold text-ink">
                 Subject: {msg.subject}
               </div>
             )}
 
-            <div className="text-sm text-[#c5c8cf] whitespace-pre-wrap leading-relaxed bg-[#14161c] p-4 rounded-xl border border-[#1f222a]">
+            <div className="text-sm text-ink whitespace-pre-wrap leading-relaxed bg-surface p-4 rounded-xl border border-hairline">
               {msg.message}
             </div>
           </div>
         ))}
 
         {messages.length === 0 && (
-          <div className="p-12 text-center rounded-2xl bg-[#0f1115] border border-[#1f222a] text-[#8a8f98] text-sm">
+          <div className="p-12 text-center rounded-2xl bg-paper border border-hairline text-muted text-sm">
             No contact submissions received yet.
           </div>
         )}

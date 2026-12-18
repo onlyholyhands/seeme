@@ -234,7 +234,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       {/* ADD / EDIT EXPERIENCE FORM */}
       <div className="lg:col-span-1" ref={formRef}>
-        <div className="p-6 rounded-2xl bg-[#0f1115] border border-[#1f222a]">
+        <div className="p-6 rounded-2xl bg-paper border border-hairline">
           <div className="flex items-center justify-between gap-3 mb-4">
             <h2 className="text-base font-semibold">
               {editingId ? "Edit Timeline Entry" : "Add Timeline Entry"}
@@ -251,27 +251,27 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
           </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+            <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-[#9e2a2b] text-xs">
               {error}
             </div>
           )}
 
           {statusMessage && !error && (
-            <p className="mb-4 text-xs font-mono text-[#3B82F6]">
+            <p className="mb-4 text-xs font-mono text-accent">
               {statusMessage}
             </p>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Type *
               </label>
               <select
                 name="type"
                 value={type}
                 onChange={(e) => setType(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               >
                 <option value="work">Work Experience</option>
                 <option value="devops">DevOps & Cloud Experience</option>
@@ -280,7 +280,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Company / Organization *
               </label>
               <input
@@ -290,12 +290,12 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="e.g. QORA Technologies"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Role *
               </label>
               <input
@@ -305,13 +305,13 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 value={roleEn}
                 onChange={(e) => setRoleEn(e.target.value)}
                 placeholder="e.g. Mobile Software Engineer"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                   Start Date *
                 </label>
                 <input
@@ -321,11 +321,11 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
                   placeholder="2025"
-                  className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                   End Date *
                 </label>
                 <input
@@ -335,13 +335,13 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
                   placeholder="PRESENT"
-                  className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Location
               </label>
               <input
@@ -350,12 +350,12 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="Málaga, ES / Remote"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Description
               </label>
               <textarea
@@ -364,12 +364,12 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 value={descEn}
                 onChange={(e) => setDescEn(e.target.value)}
                 placeholder="Summary of responsibilities..."
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Bullet Points (1 per line)
               </label>
               <textarea
@@ -378,12 +378,12 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 value={pointsEn}
                 onChange={(e) => setPointsEn(e.target.value)}
                 placeholder="One achievement or task per line..."
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                 Tags (comma-separated)
               </label>
               <input
@@ -392,13 +392,13 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
                 placeholder="Kotlin, Jetpack Compose, Clean Architecture"
-                className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
               />
             </div>
 
-            <div className="pt-2 border-t border-[#1f222a] space-y-4">
+            <div className="pt-2 border-t border-hairline space-y-4">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                   Notification App Label
                 </label>
                 <input
@@ -407,12 +407,12 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                   value={notifApp}
                   onChange={(e) => setNotifApp(e.target.value)}
                   placeholder="e.g. Milestone / DevOps Lab"
-                  className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                   Notification Popover Title
                 </label>
                 <input
@@ -421,12 +421,12 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                   value={notifTitle}
                   onChange={(e) => setNotifTitle(e.target.value)}
                   placeholder="e.g. First App Shipped!"
-                  className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                   Notification Content
                 </label>
                 <textarea
@@ -435,13 +435,13 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                   value={notifContent}
                   onChange={(e) => setNotifContent(e.target.value)}
                   placeholder="e.g. Leading mobile architecture with Kotlin & Compose..."
-                  className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                     Notif Link URL
                   </label>
                   <input
@@ -450,11 +450,11 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                     value={notifLink}
                     onChange={(e) => setNotifLink(e.target.value)}
                     placeholder="https://... or #"
-                    className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                     Notif Link Text
                   </label>
                   <input
@@ -463,15 +463,15 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                     value={notifLinkText}
                     onChange={(e) => setNotifLinkText(e.target.value)}
                     placeholder="View Repo"
-                    className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#1f222a]">
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-hairline">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#8a8f98] mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
                   Sort Order
                 </label>
                 <input
@@ -479,7 +479,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                   name="sortOrder"
                   value={sortOrder}
                   onChange={(e) => setSortOrder(parseInt(e.target.value || "0", 10) || 0)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#16181f] border border-[#2a2e39] text-sm text-[#F4F5F0] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-sm text-ink focus:border-accent focus:outline-none"
                 />
               </div>
               <div className="flex flex-col justify-end gap-2 pb-1">
@@ -490,9 +490,9 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                     name="isCurrent"
                     checked={isCurrent}
                     onChange={(e) => setIsCurrent(e.target.checked)}
-                    className="rounded border-[#2a2e39] bg-[#16181f] text-[#3B82F6] focus:ring-0"
+                    className="rounded border-hairline bg-canvas text-accent focus:ring-0"
                   />
-                  <label htmlFor="isCurrent" className="text-xs text-[#8a8f98]">
+                  <label htmlFor="isCurrent" className="text-xs text-muted">
                     Current Role
                   </label>
                 </div>
@@ -503,9 +503,9 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                     name="isPublished"
                     checked={isPublished}
                     onChange={(e) => setIsPublished(e.target.checked)}
-                    className="rounded border-[#2a2e39] bg-[#16181f] text-[#3B82F6] focus:ring-0"
+                    className="rounded border-hairline bg-canvas text-accent focus:ring-0"
                   />
-                  <label htmlFor="isPublished" className="text-xs text-[#8a8f98]">
+                  <label htmlFor="isPublished" className="text-xs text-muted">
                     Published
                   </label>
                 </div>
@@ -546,40 +546,40 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
           return (
             <div
               key={exp.id}
-              className={`p-6 rounded-2xl bg-[#0f1115] border transition flex flex-col sm:flex-row sm:items-start justify-between gap-4 ${
-                isEditing ? "border-[#3B82F6]/60 bg-[#3B82F6]/5" : "border-[#1f222a]"
+              className={`p-6 rounded-2xl bg-paper border transition flex flex-col sm:flex-row sm:items-start justify-between gap-4 ${
+                isEditing ? "border-accent/60 bg-accent/5" : "border-hairline"
               }`}
             >
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-base font-bold text-[#F4F5F0]">
+                  <span className="text-base font-bold text-ink">
                     {exp.company}
                   </span>
-                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#ffffff0a] text-[#8a8f98] uppercase">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface text-muted uppercase">
                     {exp.type}
                   </span>
                   {exp.isCurrent && (
-                    <span className="text-xs font-mono text-[#3B82F6]">
+                    <span className="text-xs font-mono text-accent">
                       Current
                     </span>
                   )}
                   {!exp.isPublished && (
-                    <span className="text-xs font-mono text-red-400">
+                    <span className="text-xs font-mono text-[#9e2a2b]">
                       Hidden
                     </span>
                   )}
                 </div>
 
-                <div className="text-sm font-medium text-[#c5c8cf]">
+                <div className="text-sm font-medium text-ink">
                   {exp.roleEn}
                 </div>
 
-                <div className="text-xs font-mono text-[#8a8f98]">
+                <div className="text-xs font-mono text-muted">
                   {exp.startDate} — {exp.endDate} {exp.location ? `· ${exp.location}` : ""}
                 </div>
 
                 {exp.descEn && (
-                  <p className="text-xs text-[#8a8f98] pt-1 leading-relaxed">
+                  <p className="text-xs text-muted pt-1 leading-relaxed">
                     {exp.descEn}
                   </p>
                 )}
@@ -589,7 +589,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                     {expTags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#14161c] border border-[#1f222a] text-[#8a8f98]"
+                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface border border-hairline text-muted"
                       >
                         {tag}
                       </span>
@@ -598,15 +598,15 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
                 )}
 
                 {exp.notifTitle && (
-                  <div className="mt-3 p-3 rounded-lg bg-[#14161c] border border-[#1f222a] text-xs text-[#8a8f98]">
-                    <span className="font-mono text-[#c5c8cf]">Notification: </span>
+                  <div className="mt-3 p-3 rounded-lg bg-surface border border-hairline text-xs text-muted">
+                    <span className="font-mono text-ink">Notification: </span>
                     {exp.notifTitle}
                   </div>
                 )}
               </div>
 
               <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <span className="text-xs font-mono text-[#8a8f98] mr-1">#{exp.sortOrder}</span>
+                <span className="text-xs font-mono text-muted mr-1">#{exp.sortOrder}</span>
                 <button
                   type="button"
                   onClick={() => startEdit(exp)}
@@ -630,7 +630,7 @@ export function ExperienceManager({ experiences }: ExperienceManagerProps) {
         })}
 
         {experiences.length === 0 && (
-          <div className="p-8 text-center rounded-2xl bg-[#0f1115] border border-[#1f222a] text-[#8a8f98] text-sm">
+          <div className="p-8 text-center rounded-2xl bg-paper border border-hairline text-muted text-sm">
             No timeline items yet. Add an experience above.
           </div>
         )}

@@ -41,7 +41,7 @@ export default async function AdminExperiencePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Experience & Timeline</h1>
-          <p className="text-sm text-[#8a8f98] mt-1">
+          <p className="text-sm text-muted mt-1">
             Manage professional work history, education, and mobile push notification popovers.
           </p>
         </div>

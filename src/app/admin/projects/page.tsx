@@ -24,7 +24,7 @@ export default async function AdminProjectsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
-          <p className="text-[#8a8f98] mt-1">Manage, reorder, and publish your portfolio work.</p>
+          <p className="text-muted mt-1">Manage, reorder, and publish your portfolio work.</p>
         </div>
         <Link
           href="/admin/projects/new"
@@ -39,7 +39,7 @@ export default async function AdminProjectsPage() {
         {projects.map((project) => (
           <div
             key={project.id}
-            className="p-4 rounded-2xl bg-[#111317] border border-[#1f222a] space-y-3"
+            className="p-4 rounded-2xl bg-paper border border-hairline space-y-3"
           >
             <div className="flex items-center gap-3 min-w-0">
               {project.coverImage ? (
@@ -49,32 +49,32 @@ export default async function AdminProjectsPage() {
                   className="w-14 h-10 rounded-lg object-cover bg-black shrink-0 border border-white/10"
                 />
               ) : (
-                <div className="w-14 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs shrink-0">
+                <div className="w-14 h-10 rounded-lg bg-surface border border-white/10 flex items-center justify-center text-xs shrink-0">
                   📁
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-[#F4F5F0] truncate">{project.title}</p>
-                <p className="text-xs text-[#8a8f98] font-mono truncate">
+                <p className="font-semibold text-ink truncate">{project.title}</p>
+                <p className="text-xs text-muted font-mono truncate">
                   /{project.slug} · {project.category} · #{project.sortOrder}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#1f222a]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-hairline">
               <div className="flex items-center gap-2 text-xs font-mono">
                 <span
                   className={
                     project.status === "published"
-                      ? "text-green-400 uppercase"
+                      ? "text-[#1f5c36] uppercase"
                       : project.status === "draft"
                       ? "text-yellow-400 uppercase"
-                      : "text-white/50 uppercase"
+                      : "text-muted uppercase"
                   }
                 >
                   {project.status}
                 </span>
-                {project.isFeatured && <span className="text-[#3B82F6]">· Featured</span>}
+                {project.isFeatured && <span className="text-accent">· Featured</span>}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -107,10 +107,10 @@ export default async function AdminProjectsPage() {
       </div>
 
       {/* DESKTOP TABLE */}
-      <div className="hidden md:block rounded-2xl bg-[#111317] border border-[#1f222a] overflow-hidden">
+      <div className="hidden md:block rounded-2xl bg-paper border border-hairline overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#0d0f13] text-xs font-mono uppercase text-[#8a8f98] border-b border-[#1f222a]">
+            <thead className="bg-surface text-xs font-mono uppercase text-muted border-b border-hairline">
               <tr>
                 <th className="px-6 py-4">Project</th>
                 <th className="px-6 py-4">Category</th>
@@ -120,9 +120,9 @@ export default async function AdminProjectsPage() {
                 <th className="px-6 py-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1f222a]">
+            <tbody className="divide-y divide-hairline">
               {projects.map((project) => (
-                <tr key={project.id} className="hover:bg-[#ffffff04] transition">
+                <tr key={project.id} className="hover:bg-surface/60 transition">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       {project.coverImage ? (
@@ -132,25 +132,25 @@ export default async function AdminProjectsPage() {
                           className="w-12 h-8 rounded-lg object-cover bg-black shrink-0 border border-white/10"
                         />
                       ) : (
-                        <div className="w-12 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs">
+                        <div className="w-12 h-8 rounded-lg bg-surface border border-white/10 flex items-center justify-center text-xs">
                           📁
                         </div>
                       )}
                       <div>
-                        <p className="font-semibold text-[#F4F5F0]">{project.title}</p>
-                        <p className="text-xs text-[#8a8f98] font-mono">/{project.slug}</p>
+                        <p className="font-semibold text-ink">{project.title}</p>
+                        <p className="text-xs text-muted font-mono">/{project.slug}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-[#8a8f98]">{project.category}</td>
+                  <td className="px-6 py-4 text-muted">{project.category}</td>
                   <td className="px-6 py-4">
                     <span
                       className={`text-[10px] px-2.5 py-1 rounded-full font-mono uppercase ${
                         project.status === "published"
-                          ? "bg-green-500/10 text-green-400 border border-green-500/20"
+                          ? "bg-[#edf5ef] text-[#1f5c36] border border-[#c2dac8]"
                           : project.status === "draft"
                           ? "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20"
-                          : "bg-white/5 text-white/50"
+                          : "bg-surface text-muted"
                       }`}
                     >
                       {project.status}
@@ -158,9 +158,9 @@ export default async function AdminProjectsPage() {
                   </td>
                   <td className="px-6 py-4">
                     {project.isFeatured ? (
-                      <span className="text-xs text-[#3B82F6]">★ Yes</span>
+                      <span className="text-xs text-accent">★ Yes</span>
                     ) : (
-                      <span className="text-xs text-[#8a8f98]">No</span>
+                      <span className="text-xs text-muted">No</span>
                     )}
                   </td>
                   <td className="px-6 py-4 font-mono text-xs">{project.sortOrder}</td>
