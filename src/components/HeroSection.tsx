@@ -150,15 +150,15 @@ export function HeroSection({
         <div className="relative z-10 -mt-4 grid grid-cols-1 items-center gap-6 md:-mt-14 lg:-mt-18 md:grid-cols-12 md:gap-4">
           <div className="hero-reveal order-2 flex flex-col items-start md:order-1 md:col-span-3 md:self-start md:pt-24 lg:pt-28">
             <p className="max-w-[26ch] text-base font-bold leading-snug text-ink sm:text-lg">
-              Hey there! I&apos;m a {profile.role} working in the global
-              marketplace.
+              Os & 1s seems complex but somehow,
+              I get the job done with it.
             </p>
 
             <a
               href="#contact"
               className="mt-14 md:mt-20 inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-wider text-ink transition-colors hover:text-accent"
             >
-              <span>{"// HIRE ME"}</span>
+              <span>{"// CONNECT"}</span>
               <ArrowRight size={15} weight="bold" />
             </a>
           </div>
