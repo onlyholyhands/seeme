@@ -13,17 +13,17 @@ export interface HeroSkillItem {
 }
 
 const SPECIALTIES = [
-  "Mobile Engineering",
-  "Jetpack Compose",
-  "Clean Architecture",
+  "Full Stack Development",
+  "Next.js & TypeScript",
+  "Laravel & Flutter",
   "Backend & DevOps",
 ];
 
 const FALLBACK_SKILLS: HeroSkillItem[] = [
-  { id: "kotlin", name: "Kotlin" },
-  { id: "compose", name: "Jetpack Compose" },
-  { id: "android", name: "Android SDK" },
-  { id: "fastapi", name: "FastAPI" },
+  { id: "nextjs", name: "Next.js" },
+  { id: "typescript", name: "TypeScript" },
+  { id: "flutter", name: "Flutter" },
+  { id: "laravel", name: "Laravel" },
   { id: "docker", name: "Docker" },
   { id: "aws", name: "AWS" },
 ];
