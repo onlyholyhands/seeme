@@ -29,8 +29,8 @@ async function main() {
     create: {
       id: "default",
       ownerName: "Eze Joel",
-      headline: "Mobile Software Engineer",
-      bioEn: "Mobile Developer based in Málaga, deeply focused on building modern Android experiences with Kotlin and Jetpack Compose.",
+      headline: "Full Stack Software Engineer",
+      bioEn: "Full stack engineer building web and mobile products with Next.js, Laravel, and Flutter.",
       bioEs: "Desarrollador Mobile afincado en Málaga, enfocado en construir experiencias Android modernas con Kotlin y Jetpack Compose.",
       location: "Málaga, ES",
       email: "franciscopachecojob@gmail.com",
@@ -38,19 +38,19 @@ async function main() {
       statusEs: "Disponible",
       resumeUrl: "/docs/Resume_Francisco_Pacheco_Mobile_Engineer.pdf",
       copyright: "© 2026 · EZE JOEL",
-      seoTitle: "Eze Joel — Mobile Kotlin Developer",
-      seoDescription: "Portfolio of Eze Joel, Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
+      seoTitle: "Eze Joel — Full Stack Software Engineer",
+      seoDescription: "Portfolio of Eze Joel, Full Stack Software Engineer building web and mobile products with Next.js, Laravel, and Flutter.",
     },
   });
   console.log("Site settings seeded.");
 
   // 3. Skills
   const skillsData = [
-    { name: "Kotlin", category: "Mobile", isFeatured: true, sortOrder: 1 },
-    { name: "Jetpack Compose", category: "Mobile", isFeatured: true, sortOrder: 2 },
+    { name: "Next.js", category: "Frontend", isFeatured: true, sortOrder: 1 },
+    { name: "TypeScript", category: "Frontend", isFeatured: true, sortOrder: 2 },
     { name: "Swift", category: "Mobile", isFeatured: true, sortOrder: 3 },
     { name: "Android SDK", category: "Mobile", isFeatured: true, sortOrder: 4 },
-    { name: "Kotlin Multiplatform", category: "Mobile", isFeatured: true, sortOrder: 5 },
+    { name: "Laravel", category: "Backend", isFeatured: true, sortOrder: 5 },
     { name: "SwiftUI", category: "Mobile", isFeatured: false, sortOrder: 6 },
     { name: "Clean Architecture", category: "Architecture", isFeatured: true, sortOrder: 7 },
     { name: "MVVM", category: "Architecture", isFeatured: true, sortOrder: 8 },
@@ -83,7 +83,7 @@ async function main() {
       tagKey: "proj5_tag",
       shortDescEn: "Educational intelligence platform using ML to predict academic risk. Full-stack: FastAPI + scikit-learn backend (RandomForest, F1: 0.985) and native Android app built with Kotlin + Jetpack Compose.",
       shortDescEs: "Plataforma de inteligencia educativa que utiliza ML para predecir el riesgo académico. Full-stack: backend FastAPI + scikit-learn y app nativa Android con Kotlin + Jetpack Compose.",
-      fullDescEn: "Minerva is an educational intelligence platform designed to predict academic risk in real time. It couples an asynchronous FastAPI backend running scikit-learn machine learning models with a native Android application engineered in Kotlin and Jetpack Compose under Clean Architecture.",
+      fullDescEn: "Minerva is an educational intelligence platform designed to predict academic risk in real time. It couples an asynchronous FastAPI backend running scikit-learn machine learning models with a native Android application engineered in Next.js, Laravel, and Flutter under Clean Architecture.",
       fullDescEs: "Minerva es una plataforma de inteligencia educativa diseñada para predecir el riesgo académico en tiempo real con FastAPI y Kotlin/Jetpack Compose.",
       category: "Full-Stack Mobile",
       status: "published",
