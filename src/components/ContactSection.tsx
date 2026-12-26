@@ -73,7 +73,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
             Start a conversation
           </h2>
           <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-muted sm:text-base">
-            Available for mobile software engineering roles, and full-stack product collaborations.
+            Available for full stack software engineering roles and product collaborations.
           </p>
 
           <div className="mt-6 space-y-4 border-t border-hairline pt-5">
