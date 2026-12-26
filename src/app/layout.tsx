@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eze Joel — Mobile Software Engineer",
+  title: "Eze Joel — Full Stack Software Engineer",
   description:
-    "Portfolio of Eze Joel (Francisco Pacheco), Mobile Software Engineer specializing in Kotlin, Jetpack Compose, and Clean Architecture.",
+    "Portfolio of Eze Joel, Full Stack Software Engineer building web and mobile products with Next.js, Laravel, and Flutter.",
   icons: {
     icon: "/img/logo/Logo_with_letters_EOJ_fb15ab21.png",
     shortcut: "/img/logo/Logo_with_letters_EOJ_fb15ab21.png",
