@@ -93,7 +93,7 @@ export function mapSiteProfile(
 
   return {
     name: settings?.ownerName || "Eze Joel",
-    role: settings?.headline || "Mobile Software Engineer",
+    role: settings?.headline || "Full Stack Software Engineer",
     location: settings?.location || "Málaga, ES",
     availability: settings?.statusEn || "Open to work",
     email: settings?.email || "franciscopachecojob@gmail.com",
@@ -195,7 +195,7 @@ export function mapCapabilities(
   if (!skills.length) {
     return [
       {
-        title: "Mobile & UI Engineering",
+        title: "Frontend & Mobile Engineering",
         items: ["Kotlin", "Jetpack Compose", "Android SDK", "Kotlin Multiplatform", "Swift"],
       },
       {
@@ -214,7 +214,7 @@ export function mapCapabilities(
 
   return [
     {
-      title: "Mobile & UI Engineering",
+      title: "Frontend & Mobile Engineering",
       items: mobile.slice(0, 6),
     },
     {
